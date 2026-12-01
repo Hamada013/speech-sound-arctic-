@@ -141,6 +141,11 @@
     rows.sort((a, b) => String(b.date).localeCompare(String(a.date)));
     $('sessions').innerHTML = '';
     rows.forEach(r => { const tr = el('tr'); [dateLabel(r.date.length > 10 ? R.day(r.date) : r.date), r.part, r.what, r.zone, `${r.percent}%`].forEach(v => tr.append(el('td', '', v))); $('sessions').append(tr); });
+    // 2026-12-01: day-by-day chart of session percentages and the day log (assets/report-extras.js, shared with the suite).
+    if (window.ReportExtras) { document.querySelector('.rx-wrap')?.remove(); const box = el('div', 'rx-wrap');
+      const days = rows.filter(r => r.date).map(r => ({ date: r.date, source: r.part, kind: 'assessment', records: [{ key: r.what, domain: 'percent', correct: r.percent, total: 100 }] }));
+      box.append(...window.ReportExtras.sections({ sessions: days, unit: ['نشاط', 'أنشطة'], domains: { percent: { label: document.documentElement.lang === 'en' ? 'Correct %' : 'النسبة الصحيحة', color: '#0ea5e9' } } }));
+      ($('sessions').closest('section, details, table') || $('sessions')).after(box); }
   }
 
   $('print').onclick = () => { document.querySelector('details.detail').open = true; print(); };
