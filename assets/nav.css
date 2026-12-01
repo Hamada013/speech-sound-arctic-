@@ -27,3 +27,9 @@
 @keyframes app-page-out{to{opacity:0;transform:scale(.985)}}
 @keyframes app-page-in{from{opacity:0;transform:translateY(12px)}}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+/* 2026-12-01 (suite model): no old activities menu; parents never see reports or the plan; no visible scroll bars. */
+[data-suite-menu]{display:none!important}
+body.speech-parent :is(.reports-link,[data-open-plan],[data-child-report]){display:none!important}
+*{scrollbar-width:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
