@@ -84,7 +84,7 @@ window.ArticulationToday = (() => {
     if (next) {
       const l = T.label(next);
       go.innerHTML = `<span>التالي</span><b dir="rtl"${[...l.target].length > 2 ? ' class="long"' : ''}>${l.target}</b>${svg('play')}`; go.setAttribute('aria-label', `النشاط التالي: ${l.title} ${l.target}`);
-      go.onclick = () => { const href = child && T.begin(child.id, next.key); location.href = href || T.url('index.html'); };
+      go.onclick = () => { const href = child && T.begin(child.id, next.key); window.FunVisit?.next(); location.href = href || T.url('index.html'); };
     } else {
       go.innerHTML = `${svg('home')}<span>انتهى تدريب اليوم</span>`;
       go.onclick = () => { location.href = T.url('index.html'); };

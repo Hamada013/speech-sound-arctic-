@@ -63,11 +63,11 @@
     if (bank) return bank;
     const patterns = T()?.PATTERNS || [];
     const sounds = [...LETTERS].map(letter => ({
-      id: `L-${letter}`, title: `صوت «${letter}»`, text: `يقول الطفل صوت «${letter}» صحيحاً في الكلام.`, sources: ['asha-ssd', 'van-riper', 'amayreh-dyson'], letter,
+      id: `L-${letter}`, area: 'speech', title: `صوت «${letter}»`, text: `يقول الطفل صوت «${letter}» صحيحاً في الكلام.`, sources: ['asha-ssd', 'van-riper', 'amayreh-dyson'], letter,
       short: Object.keys(LEVELS_OF).filter(level => level !== 'syllables' || SYLLABLE.has(letter)).map(level => ({ id: `S-${letter}-${level}`, text: SHORT_TEXT[level](letter), where: LEVELS_OF[level], letter, level }))
     }));
     const kinds = patterns.map(pattern => ({
-      id: `L-P-${pattern.id}`, title: `نمط «${pattern.name}»`, text: `يترك الطفل نمط «${pattern.name}» ويقول الأصوات الصحيحة.`, sources: ['asha-ssd', 'weiner', 'williams', 'hodson'], pattern: pattern.id,
+      id: `L-P-${pattern.id}`, area: 'speech', title: `نمط «${pattern.name}»`, text: `يترك الطفل نمط «${pattern.name}» ويقول الأصوات الصحيحة.`, sources: ['asha-ssd', 'weiner', 'williams', 'hodson'], pattern: pattern.id,
       short: [{ id: `S-P-${pattern.id}`, text: `يقول الكلمات المتقابلة صحيحة في «${pattern.name}» (المناهج).`, where: 'المناهج', pattern: pattern.id }]
     }));
     return bank = { GOALS: [...sounds, ...kinds], byId: new Map([...sounds, ...kinds].flatMap(goal => goal.short.map(item => [item.id, { ...item, long: goal }]))) };
