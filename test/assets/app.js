@@ -128,7 +128,7 @@ function recordScore(id,status){
  delete r.stimulability;save();renderTrials();$(id+'-'+status)?.focus();
 }
 function openSoundPicker(id,prop,status=null){
- soundPicker={id,prop,status};$('soundDialogTitle').textContent=prop==='targetIPA'?'اختر الصوت المرجعي المستهدف':'اختر الصوت الذي نطق به الطفل';
+ soundPicker={id,prop,status};$('soundDialogTitle').textContent=prop==='targetIPA'?'اختر الصوت المرجعي المستهدف':(status||trialFor(id).status)==='substitution'?`ماذا قال بدل «${allProbes.find(p=>p.id===id)?.sound.letter||''}»؟`:'ماذا أضاف؟ اختر الصوت';
  const probe=allProbes.find(p=>p.id===id),common=prop==='actual'&&(status||trialFor(id).status)==='substitution'?commonSubstitutions(expectedTarget(probe)):[];
  $('phonemeGrid').innerHTML=PHONEMES.map((p,i)=>{const likely=common.includes(p.ipa);return `<button type="button" data-phoneme="${i}" class="phoneme-button ${p.letter.length>2?'long-label':''} ${likely?'common-sound':''}" ${likely?`aria-label="${escapeHTML(p.letter)} /${escapeHTML(p.ipa)}/، إبدال شائع"`:''}><span>${escapeHTML(p.letter)}</span><b dir="ltr">/${escapeHTML(p.ipa)}/</b></button>`;}).join('');
  $('soundDialogHelp').hidden=!common.length;

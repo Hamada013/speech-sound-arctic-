@@ -37,7 +37,7 @@ let browser;
  assert.equal(await page.evaluate(()=>activeChild().assessments.length),2);assert.equal(await page.evaluate(()=>Object.keys(state.trials).length),0);assert.equal(await page.locator('#childName').inputValue(),'ليان <طفلة>');
  await page.locator('[data-page="screen"]').first().click();await page.locator('[data-score="omission"]').click();await page.locator('#nextPicture').click();await page.locator('[data-score="correct"]').click();
  // A changed elicitation mode must be excluded from the paired change score.
- await page.locator('#workplaceMoreButton').click();await page.locator('[data-setting="mode"][data-value="imitation"]').click();
+ await page.locator('.wp-seg [data-value="imitation"]').click();
  await page.locator('.workplace [data-page="home"]').click();await page.locator('#homeReports').click();
  assert.equal(await page.locator('#reportHistory button').count(),2);assert.equal(await page.locator('#reportPreview .assessment-table').count(),0);
  assert.deepEqual(await page.locator('#reportPreview .process-table th').allTextContents(),['العملية الفونولوجية','الكلمة المستهدفة','التغير الصوتي']);

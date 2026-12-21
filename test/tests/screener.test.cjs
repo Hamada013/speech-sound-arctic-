@@ -31,7 +31,7 @@ assert.equal(run("allProbes.find(p=>p.id==='s28-0').spoken"),'يد');
 assert.equal(run("allProbes.filter(p=>!p.targetIPA).length"),0);assert.equal(run("allProbes.find(p=>p.id==='s28-0').targetIPA"),'j');for(const target of new Set(run("Object.values(COMMON_SUBSTITUTIONS).flat()")))assert(run(`Boolean(phoneme(${JSON.stringify(target)}))`),'Unknown common substitution '+target);
 assert.equal(run("allProbes.find(p=>p.id==='s21-0').targetIPA"),'ʔ');
 assert.equal(run('aggregate().scored'),0);assert.equal(run('processAnalysis().results.length'),0);
-assert.equal((el('trials').innerHTML.match(/class="trial play-card workplace"/g)||[]).length,1);
+assert.equal((el('trials').innerHTML.match(/class="trial play-card workplace wp2"/g)||[]).length,1);
 run('selectPicture(83)');assert.equal(run('selectedProbe'),83);assert.equal(el('nextPicture').disabled,undefined); // disabled attribute is tested in markup
 assert.match(el('trials').innerHTML,/id="nextPicture"[^>]+disabled/);
 run('selectPicture(84)');assert.equal(run('selectedProbe'),83);run('selectPicture(-1)');assert.equal(run('selectedProbe'),0);

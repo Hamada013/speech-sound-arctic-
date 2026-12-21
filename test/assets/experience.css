@@ -98,3 +98,47 @@ button.home-tile:hover{transform:translateY(-2px);box-shadow:0 12px 26px #325b76
 @media(max-height:500px) and (min-width:600px){.home-screen{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-start}.test-hero,.home-child{width:min(48%,460px)}.home-mascot{display:block!important}}
 /* Phones: the logo alone and slightly smaller icons, so the top bar stays one row. */
 @media(max-width:520px){.app-header{flex-wrap:nowrap;gap:4px;padding-inline:8px}.app-header .app-brand span{display:none}.header-controls{flex-wrap:nowrap;gap:0}.header-controls>button,.header-controls>a,.header-controls .icon-button,.header-controls .nav-open{width:40px!important;height:40px!important;min-width:40px;min-height:40px!important;padding:9px!important}}
+/* 2026-12-21: the item screen looks like the English test: progress bar, sound and place chips, big picture, the word,
+   «سمّاها وحده / بعد النموذج», five text-only score buttons (one colour each, no coloured edge) and icon-only arrows. */
+.workplace.wp2{grid-template-rows:auto minmax(0,1fr) auto auto auto;background:transparent;border:0;padding:6px 4px;gap:12px;max-width:820px}
+.wp2 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wp2 .wp-top{display:flex;align-items:center;gap:12px}
+.wp2 .wp-progress{flex:1;display:flex;align-items:center;gap:12px;font-weight:700;color:#5f7383;font-size:15px}
+.wp2 .wp-track{flex:1;height:8px;border-radius:8px;background:#e3ebf1;overflow:hidden}.wp2 .wp-track i{display:block;height:100%;background:#0e7490;border-radius:inherit}
+.wp2 .corner-controls{display:flex;gap:4px}
+.wp2 .workplace-stage{background:#fff;border:1px solid #dfe8ef;border-radius:26px;padding:14px 18px 16px;box-shadow:0 6px 18px #1f3b4d0a}
+.wp2 .stimulus{position:relative}
+.wp2 .wp-chips{align-self:stretch;display:flex;gap:8px;align-items:center}
+.wp2 .target-chip{background:#e6f4f7;color:#0e7490;border-radius:12px;padding:4px 12px;font-weight:800;font-size:17px}.wp2 .target-chip b{font-size:15px}
+.wp2 .wp-chip{margin:0;background:#eef2f6;color:#5f7383;border-radius:12px;padding:4px 12px;font-weight:800;font-size:15px}
+.wp2 .picture-frame{max-height:calc(100% - 140px)}
+.wp2 .word{font-size:34px;font-weight:800;margin:4px 0 8px;color:#1f3b4d}
+.wp2 .wp-seg{display:inline-flex;background:#eef2f6;border-radius:14px;padding:4px;gap:4px}
+.wp2 .wp-seg button{min-height:44px;padding:6px 18px;border:0;border-radius:11px;background:transparent;font:inherit;font-weight:700;font-size:15px;color:#5f7383;cursor:pointer}
+.wp2 .wp-seg button[aria-pressed=true]{background:#fff;color:#1f3b4d;box-shadow:0 2px 6px #1f3b4d14}
+.wp2 .score-buttons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;direction:rtl}
+.wp2 .score-button{--c:#2f8f63;width:auto;min-width:0;min-height:68px;height:auto;padding:8px 6px;border:2px solid #dfe8ef;border-radius:18px;background:#fff;color:var(--c);font:inherit;font-size:18px;font-weight:800;box-shadow:none;flex-direction:row}
+.wp2 .score-correct{--c:#2f8f63}.wp2 .score-substitution{--c:#7c3aed}.wp2 .score-omission{--c:#c2413b}.wp2 .score-distortion{--c:#2563eb}.wp2 .score-addition{--c:#0e7490}
+.wp2 .score-button.chosen,.wp2 .score-button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff;box-shadow:none}
+.wp2 .score-button:disabled{opacity:.45}
+.wp2 .workplace-bottom{grid-template-columns:auto 1fr auto}
+.wp2 .wp-status{margin:0;text-align:center;color:#5f7383;font-weight:700;font-size:16px}
+.wp2 .arrow-button{width:60px;height:54px;border:1px solid #dfe8ef;border-radius:16px;background:#fff}
+@media(max-width:700px){.wp2.workplace{min-height:0;padding:4px 0}.wp2 .score-buttons{grid-column:auto;grid-row:auto;grid-template-columns:repeat(6,minmax(0,1fr))}.wp2 .score-button{grid-column:span 2}.wp2 .score-distortion{grid-column:2/span 2}.wp2 .workplace-bottom{grid-template-columns:auto 1fr auto}.wp2 #nextPicture,.wp2 #previousPicture,.wp2 .wp-status{grid-row:1}.wp2 #nextPicture{grid-column:1}.wp2 .wp-status{grid-column:2}.wp2 #previousPicture{grid-column:3}.wp2 .workplace-bottom .icon-button{width:56px;height:50px}.wp2 .score-button{min-height:56px;font-size:16px}.wp2 .word{font-size:26px}.wp2 .picture-frame{max-height:calc(100% - 120px)}}
+/* 2026-12-21: short start page («فحص جديد»): child, dates, examiner, one line about the test, the rest folded. */
+#details{max-width:760px;margin-inline:auto}
+#details .child-line input{font-size:22px;font-weight:800;background:#f6f9fb;border-color:transparent}
+#details .start-note{margin:4px 0 0;color:#5f7383;line-height:1.8}
+#details .more-details,#details .research-fields{border:1px solid #dfe8ef;border-radius:16px;padding:10px 14px;background:#fbfdff}
+#details .more-details>summary,#details .research-fields>summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+#details .more-details>.grid{margin-top:10px}
+#details .bottom .primary{width:100%;min-height:56px;border-radius:16px;background:#2f8f63;color:#fff;font-size:18px;font-weight:800;border:0}
+#details .start-foot{text-align:center;color:#5f7383;font-size:14px;line-height:1.7;margin:14px 0 0}
+@media(max-height:500px) and (min-width:600px){
+ .workplace.wp2{grid-template-columns:minmax(0,1fr) minmax(250px,320px);grid-template-rows:auto minmax(0,1fr) auto auto;gap:8px;padding:2px}
+ .wp2 .wp-top{grid-column:1/-1}.wp2 .workplace-stage{grid-column:1;grid-row:2/5;padding:8px 10px}
+ .wp2 .score-buttons{grid-column:2;grid-row:2;grid-template-columns:1fr 1fr;align-content:center;gap:6px}.wp2 .score-button{min-height:48px;font-size:16px;border-radius:14px}.wp2 .score-addition{grid-column:1/-1}
+ .wp2 .workplace-bottom{grid-column:2;grid-row:3}.wp2 .response-details{grid-column:2;grid-row:4}
+ .wp2 .word{font-size:22px;margin:2px 0 4px}.wp2 .wp-seg button{min-height:44px;padding:4px 12px;font-size:14px}.wp2 .picture-frame{max-height:calc(100% - 100px)}
+ .wp2 .arrow-button{width:52px;height:46px}
+}
