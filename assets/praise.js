@@ -6,7 +6,7 @@
 ((root) => {
   'use strict';
   const EN = document.documentElement.lang === 'en';
-  const BOTH = EN ? [] : ['1', '4', '5', '7', '8'], PAIRS = EN ? [] : ['2', '6', '10'];
+  const BOTH = EN ? ['1', '2', '3', '4', '5', '6', '7', '8'] : ['1', '4', '5', '7', '8'], PAIRS = EN ? ['9', '10', '11'] : ['2', '6', '10'];
   const BASE = (() => { try { return new URL('praise/', document.currentScript.src).href; } catch { return ''; } })();
   let last = '', audio = null;
   function kind() {
