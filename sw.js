@@ -14,7 +14,7 @@ async function fill(cache, urls, each) {
     while (next < urls.length) {
       const url = urls[next++];
       if (await cache.match(url)) { each?.(); continue; }
-      const response = await fetch(url, { cache: 'reload' });
+      const response = await fetch(url, { cache: 'no-cache' });
       if (!response.ok || response.redirected) throw Error(`تعذّر تنزيل ${url}`);
       await cache.put(url, response);
       each?.();
@@ -22,16 +22,17 @@ async function fill(cache, urls, each) {
   }));
 }
 self.addEventListener('install', event => event.waitUntil((async () => {
-  const cache = await caches.open(SHELL), old = (await caches.keys()).find(name => name.startsWith(OLD) && name !== SHELL);
-  /* Files that did not change come from the previous version's cache. */
-  if (old) { const previous = await caches.open(old); for (const url of shell) { const hit = await previous.match(url); if (hit) await cache.put(url, hit); } }
+  /* Every file is asked for again; one that did not change costs only a short answer («304»). Copying from the previous
+     version's cache kept changed files old for ever (2026-12-26). */
+  const cache = await caches.open(SHELL);
   try { await fill(cache, [...shell]); } catch (error) { await caches.delete(SHELL); throw error; }
   await self.skipWaiting();
 })()));
 self.addEventListener('activate', event => event.waitUntil((async () => {
   for (const name of await caches.keys()) if (name.startsWith(OLD) && name !== SHELL) await caches.delete(name);
   const cache = await caches.open(MEDIA);
-  for (const request of await cache.keys()) if (!media.has(request.url)) await cache.delete(request);
+  /* A recording that was made again under the same name has another size: the old one goes. */
+  for (const request of await cache.keys()) { const size = media.get(request.url), had = size === undefined ? null : Number((await cache.match(request))?.headers.get('Content-Length')); if (size === undefined || had && had !== size) await cache.delete(request); }
   await self.clients.claim();
 })()));
 
