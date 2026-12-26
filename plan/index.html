@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
 <link rel="stylesheet" href="../assets/accounts.css"><link rel="stylesheet" href="../assets/parent-gate.css"><link rel="stylesheet" href="plan.css">
 <script src="../assets/children.js" defer></script><script src="../assets/parent-gate.js" defer></script><script src="../assets/accounts.js" data-app="articulation" defer></script>
-<script src="../assets/therapy.js" defer></script><script src="../assets/results.js" defer></script><script src="../assets/clinic.js" defer></script><script src="../assets/intervention-goals.js" defer></script><script src="../assets/intervention.js" defer></script><script src="../assets/speech-sync.js" data-app="articulation" defer></script><script src="../assets/speech-entry.js" data-app="articulation" defer></script><script src="../assets/nav.js" defer></script><script src="plan.js" defer></script>
+<script src="../assets/therapy.js" defer></script><script src="../assets/plan-sync.js" defer></script><script src="../assets/results.js" defer></script><script src="../assets/clinic.js" defer></script><script src="../assets/intervention-goals.js" defer></script><script src="../assets/intervention.js" defer></script><script src="../assets/speech-sync.js" data-app="articulation" defer></script><script src="../assets/speech-entry.js" data-app="articulation" defer></script><script src="../assets/nav.js" defer></script><script src="plan.js" defer></script>
 <link rel="stylesheet" href="../assets/nav.css"><link rel="stylesheet" href="../assets/intervention.css"><link rel="stylesheet" href="../assets/clinic.css">
 </head><body>
 <header class="bar">
@@ -16,7 +16,6 @@
  <span class="bar-tools">
   <a class="icon" href="../reports/index.html" aria-label="التقارير" title="التقارير"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m6 7H2"/></svg></a>
   <button id="print" class="icon" type="button" aria-label="طباعة / حفظ PDF" title="طباعة / حفظ PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3v-7h18v7h-3M7 14h10v7H7Z"/></svg></button>
-  <button id="therapist" class="icon" type="button" aria-label="وضع المعالج" title="وضع المعالج" aria-pressed="false"></button>
  </span>
 </header>
 <main>
@@ -55,8 +54,8 @@
    <div id="days" class="days"></div>
    <ul class="legend"><li><i class="d-0"></i>لا تدريب</li><li><i class="d-s"></i>بدأ</li><li><i class="d-1"></i>تدريب</li><li><i class="d-2"></i>تدريبان</li></ul>
    <div id="settings" class="settings tool" hidden>
-    <div><span>أنشطة كل تدريب</span><span class="seg" data-setting="activities"><button type="button" data-value="2">٢</button><button type="button" data-value="3">٣</button></span></div>
-    <div><span>تدريبات في اليوم</span><span class="seg" data-setting="perDay"><button type="button" data-value="1">١</button><button type="button" data-value="2">٢</button></span></div>
+    <div><span>أنشطة كل تدريب</span><span class="seg" data-setting="activities"><button type="button" data-value="2">2</button><button type="button" data-value="3">3</button></span></div>
+    <div><span>تدريبات في اليوم</span><span class="seg" data-setting="perDay"><button type="button" data-value="1">1</button><button type="button" data-value="2">2</button></span></div>
    </div>
   </section>
 
@@ -66,14 +65,6 @@
  </div>
 </main>
 
-<dialog id="gate" class="sheet" aria-labelledby="gate-title">
- <form id="gate-form" method="dialog">
-  <h2 id="gate-title">وضع المعالج</h2>
-  <label for="gate-code">الرمز</label><input id="gate-code" type="password" inputmode="numeric" autocomplete="off" maxlength="6">
-  <p id="gate-error" class="error" role="alert" hidden>الرمز غير صحيح.</p>
-  <div class="row"><button type="button" id="gate-cancel">إلغاء</button><button class="primary" type="submit">فتح</button></div>
- </form>
-</dialog>
 <dialog id="confirm" class="sheet" aria-labelledby="confirm-title">
  <h2 id="confirm-title">حذف الخطة؟</h2><p>يبقى تقدّم الطفل في الأجزاء كما هو، وتُفتح كل الأجزاء.</p>
  <div class="row"><button type="button" id="confirm-no">إلغاء</button><button type="button" id="confirm-yes" class="danger">حذف</button></div>

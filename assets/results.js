@@ -5,7 +5,7 @@
    Needs assets/therapy.js (store keys, ids, sizes) and assets/children.js. */
 window.ArticulationResults = (() => {
   const T = window.ArticulationTherapy, Children = window.ArticulationChildren;
-  const COLORS = { test: '#0f9fb5', syllables: '#6250d6', words: '#2a78d6', phrases: '#eb6834', sentences: '#1baf7a', stories: '#b8860b', approaches: '#b5487a' };
+  const COLORS = { test: '#0f9fb5', syllables: '#6250d6', words: '#2a78d6', phrases: '#eb6834', sentences: '#1baf7a', stories: '#9f1239', approaches: '#b5487a' };
   const LEVELS = {
     test: [['first', 'أول الكلمة'], ['middle', 'وسط الكلمة'], ['last', 'آخر الكلمة']],
     syllables: [['cv', 'صامت ثم حركة'], ['vc', 'حركة ثم صامت'], ['vcv', 'حركة وصامت وحركة']],

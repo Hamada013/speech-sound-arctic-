@@ -130,5 +130,5 @@
   });
  }
  addEventListener('load', () => { fromBoard(); });
- window.ArticulationClinic = { send, sections, details };
+ window.ArticulationClinic = Object.assign(window.ArticulationClinic || {}, { send, sections, details, fillBirth });
 })();

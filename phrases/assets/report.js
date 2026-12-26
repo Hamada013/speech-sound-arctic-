@@ -7,13 +7,13 @@ window.ArticulationReport = (() => {
   /* Colours follow the short goal everywhere and never change with what is shown. */
   const COLORS = { say: '#6250d6', imitation: '#2a78d6', independent: '#eb6834', pairs: '#2a78d6', oppositions: '#eb6834', cycles: '#1baf7a', pages: '#6250d6', retell: '#eb6834' }, SOUND_COLOR = '#6250d6', PART = window.PartConfig || { id: 'phrases', name: 'العبارات' };
   const INK = '#22445a', MUTED = '#5c7285', FONT = 'system-ui,-apple-system,Segoe UI,Tahoma,Arial,sans-serif';
-  const STATES = { done: ['تحقق الهدف', '#0ca30c'], close: ['قريب من الهدف', '#fab219'], working: ['قيد التدريب', '#fab219'], low: ['يحتاج تدريبًا', '#d03b3b'], none: ['لم يبدأ', '#c3c2b7'] };
+  const STATES = { done: ['تحقق الهدف', '#0ca30c'], close: ['قريب من الهدف', '#2f9fd0'], working: ['قيد التدريب', '#2f9fd0'], low: ['يحتاج تدريبًا', '#d03b3b'], none: ['لم يبدأ', '#c3c2b7'] };
   const SVG = 'http://www.w3.org/2000/svg';
   const el = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text !== undefined) node.textContent = text; return node; };
   const svgEl = (tag, attrs = {}) => { const node = document.createElementNS(SVG, tag); Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value)); return node; };
   /* Chart text carries its own styling so it survives being drawn into the PDF. */
   const label = (attrs, value, bold) => { const node = svgEl('text', { 'font-family': FONT, 'font-size': bold ? 12 : 11, 'font-weight': bold ? 700 : 400, fill: bold ? INK : MUTED, stroke: 'none', ...attrs }); node.textContent = value; return node; };
-  const dateOf = iso => new Date(iso).toLocaleDateString('ar-SY', { day: 'numeric', month: 'numeric' });
+  const dateOf = iso => { const d = new Date(iso); return `${d.getDate()}/${d.getMonth() + 1}`; };
   const stateOf = (percent, reached) => (percent === null ? 'none' : reached ? 'done' : percent >= Plan.TARGET ? 'close' : percent >= 50 ? 'working' : 'low');
 
   /* The latest session of a short goal: its ten phrases added up and averaged. */
@@ -129,7 +129,7 @@ window.ArticulationReport = (() => {
     if (!pdf) block.append(sessionTable(child, sound.id));
   }
   /* ---------- Graphs first ---------- */
-  const OUTCOMES = [['right', 'صحيح', '#0ca30c'], ['partial', 'جزئي', '#fab219'], ['wrong', 'خطأ', '#d03b3b']];
+  const OUTCOMES = [['right', 'صحيح', '#0ca30c'], ['partial', 'جزئي', '#2f9fd0'], ['wrong', 'خطأ', '#d03b3b']];
   const mean = list => list.reduce((a, b) => a + b, 0) / list.length;
   /* The latest session of each sound and short goal: its grades. */
   function latestOf(child) {
@@ -249,7 +249,7 @@ window.ArticulationReport = (() => {
     await document.fonts?.ready;
     const stage = el('article', 'rp-doc rp-pdf'), head = el('header', 'rp-pdf-head'), today = new Date();
     stage.dir = 'rtl';
-    head.append(el('h1', '', `تقرير ${PART.name}`), el('p', '', `${child.name} — ${today.toLocaleDateString('ar-SY', { year: 'numeric', month: 'long', day: 'numeric' })}`));
+    head.append(el('h1', '', `تقرير ${PART.name}`), el('p', '', `${child.name} — ${`${today.getDate()}/${today.getMonth() + 1}/${today.getFullYear()}`}`));
     stage.append(head);
     document.body.append(stage);
     try {

@@ -71,12 +71,13 @@
       v: 1, sounds, patterns,
       test: latest ? { date: latest.date, percent: test.percent, errors: test.sounds.filter(sound => Object.values(sound.levels).some(level => level && !level.reached)).map(sound => sound.letter) } : null,
       sessions: sessions.filter(session => session.date).sort((a, b) => a.date.localeCompare(b.date)).slice(-120),
-      home,
+      home, goals: T.goalNumbers?.(childId) || {},
     };
   }
   function summarize(only) {
     for (const child of C.list()) {
       if (only && child.id !== only) continue;
+      if (!isParents()) try { root.ArticulationTherapy?.grow?.(child.id); } catch (error) { console.error(error); }
       let summary; try { summary = summaryOf(child.id); } catch (error) { console.error(error); continue; }
       // Saved only when something changed (compared without the time stamp; JSON drops the undefined field).
       if (!summary || JSON.stringify(summary) === JSON.stringify(child.summary && { ...child.summary, updated: undefined })) continue;
@@ -150,7 +151,7 @@
   fromBoard(); root.addEventListener('suite-child', fromBoard);
   function pickCharacter() {
     const Art = root.ArticulationArt, child = C.active();
-    if (!Art?.portrait || !child || child.character || doc.querySelector('dialog[open]') || doc.getElementById('artic-character')) return;
+    if (!Art?.portrait || !child || child.character || /\/(test|plan|reports)\//.test(location.pathname) || doc.querySelector('dialog[open]') || doc.getElementById('artic-character')) return;
     const box = doc.createElement('dialog'); box.id = 'artic-character'; box.className = 'suite-account-dialog artic-character'; box.dir = 'rtl'; box.setAttribute('aria-labelledby', 'artic-character-title');
     box.innerHTML = `<h2 id="artic-character-title">من يمشي في اللعبة؟</h2><div class="artic-character-row">${[['boy', 'ولد'], ['girl', 'بنت']].map(([kind, word]) => `<button type="button" data-kind="${kind}"><img src="${Art.portrait(kind)}" alt=""><b>${word}</b></button>`).join('')}</div>`;
     box.addEventListener('cancel', event => event.preventDefault());
@@ -159,7 +160,14 @@
   }
   root.addEventListener('focus', () => setTimeout(pickCharacter, 300));
 
+  /* A family's device practises the clinic's goals: the board writes them with the child (children/{id}.family). */
+  function fromClinic() {
+    const child = isParents() && C.active(), sync = root.SpeechSync; if (!child || !sync) return;
+    const id = sync.link()[child.id], goals = sync.sync.children.find(entry => entry.id === id)?.family?.goals || [], app = root.InterventionGoals?.APP.id;
+    if (root.ArticulationTherapy?.adopt?.(child.id, goals.filter(goal => goal.app === app && goal.state === 'now').map(goal => goal.id.slice(app.length + 1)))) root.dispatchEvent(new Event('articulation-plan'));
+  }
   function start() {
+    if (isParents()) { [1500, 4000, 9000].forEach(ms => setTimeout(fromClinic, ms)); setInterval(fromClinic, 60000); }
     standardWindow(); headerButtons(); syncTherapist(); syncParents();
     setTimeout(pickCharacter, 400);
     doc.getElementById('accounts')?.addEventListener('close', () => setTimeout(pickCharacter, 250));

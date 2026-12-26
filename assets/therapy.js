@@ -114,18 +114,16 @@
 
   /* ---------- One plan: the therapist's goal window (assets/intervention.js) and this engine ---------- */
   /* Goal ids (assets/intervention-goals.js): S-<letter>-<level> for a sound at a level, S-P-<pattern> for a pattern. */
-  const goalIdsOf = plan => [
-    ...plan.sounds.flatMap(sound => LADDER.slice(Math.max(0, LADDER.indexOf(sound.from))).filter(level => level !== 'syllables' || SYLLABLE_IDS[sound.letter]).map(level => `S-${sound.letter}-${level}`)),
-    ...plan.patterns.map(pattern => `S-P-${pattern.id}`),
-  ];
+  /* The goals the plan starts with: each sound at its first level; the next levels join by themselves (assets/plan-sync.js). */
+  const goalIdsOf = plan => [...status(plan).sounds.filter(sound => sound.level).map(sound => `S-${sound.letter}-${sound.level}`), ...plan.patterns.map(pattern => `S-P-${pattern.id}`)];
   /* A new plan from the test writes its goals into the child's plan window: goals that stay keep their ratings,
      the old plan's sound and pattern goals that are no longer needed go, other goals stay. */
   function writeGoals(plan) {
     const Children = root.ArticulationChildren, child = Children?.list?.().find(entry => entry.id === plan.child);
     if (!child || !Children.update) return;
-    const wanted = new Set(goalIdsOf(plan)), saved = child.intervention || {}, kept = (saved.goals || []).filter(goal => wanted.has(goal.id) || !/^S-/.test(goal.id));
+    const wanted = new Set(goalIdsOf(plan)), saved = child.intervention || {}, numbers = root.ArticulationTherapy.numbersOf?.(child) || {}, kept = (saved.goals || []).filter(goal => wanted.has(goal.id) || !/^S-/.test(goal.id) || goal.achieved || numbers[goal.id]?.achieved);
     const have = new Set(kept.map(goal => goal.id)), added = [...wanted].filter(id => !have.has(id)).map(id => ({ id, rating: null, history: [], added: today() }));
-    Children.update(plan.child, { intervention: { childName: saved.childName || child.name, therapist: saved.therapist || '', start: saved.start || today(), ...saved, goals: [...kept, ...added], updated: new Date().toISOString() } });
+    Children.update(plan.child, { intervention: { childName: saved.childName || child.name, therapist: saved.therapist || '', start: saved.start || today(), ...saved, goals: [...kept, ...added], steps: true, updated: new Date().toISOString() } });
   }
   /* The therapist changed the goals in the window: the engine follows. A sound with any goal is in the plan, starting
      at its lowest chosen level; a sound without goals leaves it; the same for patterns. Days practised stay. */
@@ -237,6 +235,7 @@
       step.zones.filter(z => !z.reached).forEach((z, rank) => sounds.push({ key: `${step.part}:${sound.letter}:${z.zone}`, part: step.part, letter: sound.letter, zone: z.zone, rank }));
     }
     const cycles = view.patterns.filter(p => p.state === 'now' && p.approach === 'cycles');
+    if (root.SuiteChild?.family) return { sounds, approaches }; // the approaches page is the therapist's
     if (cycles.length) approaches.push({ key: 'approaches:cycles', part: 'approaches', patterns: cycles.map(p => p.id), zone: 'cycles', rank: 0 });
     view.patterns.filter(p => p.state === 'now' && p.approach !== 'cycles').forEach(p => approaches.push({ key: `approaches:${p.id}:${p.approach}`, part: 'approaches', pattern: p.id, zone: p.approach, rank: 0 }));
     return { sounds, approaches };
@@ -366,7 +365,7 @@
 
   const api = { KEY, TODAY_KEY, TARGET, STREAK, AT_ONCE, MINUTES, PARTS, LADDER, PATTERNS, FEATURES, ZONE_NAMES, WORD_IDS, SYLLABLE_IDS, PARENT_NAMES, ICONS,
     today, url, planOf, savePlan, remove, create, status, partsOf, recordIn, zoneState, percentOf, sizeOf, applyGoals, day, another, calendar, begin, current, done, label, therapistOpen, setTherapist, soundsOf, patternsOf,
-    THERAPIST_KEY, goalIdsOf, writeGoals, fromGoals };
+    THERAPIST_KEY, goalIdsOf, writeGoals, fromGoals, zonesFor };
   root.ArticulationTherapy = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

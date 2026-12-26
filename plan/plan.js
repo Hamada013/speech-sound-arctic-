@@ -8,13 +8,21 @@
   const STATE = { now: 'الآن', next: 'بعدها', held: 'موقوف', done: 'تمّ' };
   const APPROACH = { pairs: 'الأزواج الدنيا', oppositions: 'المتقابلات', cycles: 'الدورات' };
   const WEEKDAYS = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
-  const digits = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const digits = n => String(n);
   const el = (tag, cls, html) => { const node = document.createElement(tag); if (cls) node.className = cls; if (html != null) node.innerHTML = html; return node; };
+  const dmy = iso => /^\d{4}-\d\d-\d\d/.test(iso || '') ? iso.slice(0, 10).split('-').map(Number).reverse().join('/') : iso || '';
   let editing = T.therapistOpen();
 
   const child = () => Children.active();
   const plan = () => T.planOf(child()?.id);
-  function change(edit) { const p = plan(); if (!p) return; edit(p); T.savePlan(p); T.applyGoals(p); draw(); }
+  function change(edit) {
+    const p = plan(); if (!p) return;
+    const before = { sounds: p.sounds.map(s => ({ ...s })), patterns: p.patterns.map(x => ({ ...x })) };
+    edit(p); T.savePlan(p);
+    const gone = before.sounds.filter(s => !p.sounds.some(n => n.letter === s.letter));
+    if (gone.length) T.applyGoals({ child: p.child, sounds: gone, patterns: [] }, true);
+    T.applyGoals(p); T.goalsAfterEdit(p, before); window.ArticulationClinic?.summarize(p.child); draw();
+  }
 
   /* ---------- Menus: a rounded white trigger opens a list; the chosen row is soft green with a check. ---------- */
   let open = null;
@@ -47,14 +55,13 @@
     const person = child(), p = plan();
     $('name').textContent = person ? person.name : 'لا يوجد طفل مختار';
     $('face').replaceChildren(...(person && window.SuiteAccounts ? [window.SuiteAccounts.avatar(person, 'small')] : []));
-    $('therapist').innerHTML = icon(editing ? 'open' : 'lock'); $('therapist').setAttribute('aria-pressed', String(editing));
     document.querySelectorAll('.tool').forEach(node => { node.hidden = !editing || !p; });
     $('empty').hidden = !!p; $('content').hidden = !p;
     $('empty-text').textContent = person ? 'لا توجد خطة بعد. افتح تقرير اختبار النطق واضغط «الخطة العلاجية».' : 'اختر طفلًا من الصفحة الرئيسية أولًا.';
     if (!p) { $('source').textContent = ''; return; }
     T.applyGoals(p);
     const view = T.status(p);
-    $('source').textContent = `من اختبار النطق ${p.source?.date || ''}`;
+    $('source').textContent = `من اختبار النطق ${dmy(p.source?.date)}`;
     drawSummary(view); drawLadder(view); drawPatterns(view); drawDays(p); drawResults(p);
   }
 
@@ -167,16 +174,8 @@
     menu($('add-pattern'), T.PATTERNS.filter(x => !have.has(x.id)).map(x => ({ label: x.name, action: () => change(s => { s.patterns.push({ id: x.id, name: x.name, count: 0, examples: [], approach: 'pairs', held: false, added: true }); }) })));
   };
 
-  /* ---------- The therapist switch, print and delete ---------- */
-  $('therapist').onclick = () => {
-    if (editing) { editing = false; T.setTherapist(false); draw(); return; }
-    $('gate-code').value = ''; $('gate-error').hidden = true; $('gate').showModal(); $('gate-code').focus();
-  };
-  $('gate-form').addEventListener('submit', event => {
-    if ($('gate-code').value !== '013') { event.preventDefault(); $('gate-error').hidden = false; $('gate-code').select(); return; }
-    editing = true; T.setTherapist(true); draw();
-  });
-  $('gate-cancel').onclick = () => $('gate').close();
+  /* ---------- The one therapist lock (assets/clinic.js) opens the tools; print and delete ---------- */
+  addEventListener('voc-therapist-change', () => { editing = T.therapistOpen(); draw(); });
   $('print').onclick = () => { document.querySelector('details.detail').open = true; print(); };
   $('delete-plan').onclick = () => $('confirm').showModal();
   $('confirm-no').onclick = () => $('confirm').close();

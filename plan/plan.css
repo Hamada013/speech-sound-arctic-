@@ -1,6 +1,6 @@
 /* The intervention plan page: white like the home page, graphs first. State colours stay the same on the home page:
    done green, now gold, later pale, not needed hatched. */
-:root{--ink:#22445a;--muted:#5c7285;--line:#dceaf4;--green:#3f9a6c;--gold:#f0b63b;--pale:#eef3f7;--soft:#edf6f0}
+:root{--ink:#22445a;--muted:#5c7285;--line:#dceaf4;--green:#3f9a6c;--gold:#2f9fd0;--pale:#eef3f7;--soft:#edf6f0}
 *{box-sizing:border-box}html,body{margin:0}[hidden]{display:none!important}
 body{min-height:100dvh;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:#f8fafc}
 button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
@@ -32,13 +32,13 @@ main{display:flex;flex-direction:column;gap:14px;width:min(100%,760px);margin:0 
 .ladder .head{display:flex;flex-direction:column;align-items:center;gap:2px;padding-bottom:2px;font-size:12px;font-weight:700;color:var(--muted);text-align:center}.ladder .head svg{width:22px;height:22px;color:var(--green)}
 .sound{display:flex;align-items:center;gap:6px;min-height:56px;padding:4px 6px;border-radius:14px;background:#f6fafc}
 .sound b{min-width:30px;font-size:28px;text-align:center}.sound small{padding:1px 7px;border-radius:9px;font-size:11px;font-weight:700;white-space:nowrap}
-.sound[data-state=now] small{background:#fdf0d2;color:#8a5a00}.sound[data-state=next] small{background:var(--pale);color:var(--muted)}.sound[data-state=held] small{background:#f3e3e2;color:#8c3b36}.sound[data-state=done] small{background:var(--soft);color:var(--green)}
+.sound[data-state=now] small{background:#e3f2fa;color:#0b5f86}.sound[data-state=next] small{background:var(--pale);color:var(--muted)}.sound[data-state=held] small{background:#f3e3e2;color:#8c3b36}.sound[data-state=done] small{background:var(--soft);color:var(--green)}
 .sound[data-state=held]{opacity:.65}
 .sound .more{width:32px;height:32px;margin-inline-start:auto;border:1px solid var(--line);border-radius:10px;background:#fff}.sound .more svg{width:18px;height:18px}
 .cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;border-radius:14px;background:var(--pale);font-size:13px;font-weight:700}
 .cell svg{width:24px;height:24px}
 .cell[data-state=done]{background:var(--green);color:#fff}
-.cell[data-state=now]{background:#fff;box-shadow:inset 0 0 0 3px var(--gold);color:#7a5200}
+.cell[data-state=now]{background:#fff;box-shadow:inset 0 0 0 3px var(--gold);color:#0b5f86}
 .cell[data-state=skip]{background:repeating-linear-gradient(135deg,#f6fafc 0 6px,#e9f0f5 6px 8px);color:transparent}
 .cell[data-state=soon]{color:#9fb3c2;font-size:11px;font-weight:400}
 .dots{display:flex;gap:3px}.dots i{width:10px;height:10px;border-radius:50%;border:2px solid var(--gold)}.dots i.on{background:var(--green);border-color:var(--green)}
@@ -88,8 +88,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px;borde
 .error{margin:0;color:#a43c38;font-size:14px}
 
 @media (max-width:520px){
- .ladder{grid-template-columns:minmax(58px,auto) repeat(5,minmax(0,1fr));gap:4px}
- .ladder .head{font-size:10px}.ladder .head svg{width:18px;height:18px}
+ .ladder{grid-template-columns:64px repeat(5,minmax(0,1fr));gap:4px}
+ .ladder .head{font-size:9.5px;letter-spacing:0}.dots{gap:2px}.dots i{width:9px;height:9px;border-width:1.5px}.ladder .head svg{width:18px;height:18px}
  .sound{flex-wrap:wrap;justify-content:center;gap:2px;padding:4px}.sound b{font-size:24px;min-width:0}.sound .more{margin:0}
  .cell{min-height:52px;font-size:11px}
  .pattern{grid-template-columns:1fr auto}.pattern .bar-track{grid-column:1 / -1;grid-row:2}
@@ -100,3 +100,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px;borde
  body{background:#fff}.card{box-shadow:none;break-inside:avoid}details.detail{display:block}details.detail>*{display:block}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* Words inside a chart are filled, never outlined like the icons. */
+svg text{stroke:none}
+@media (max-width:420px){.summary{flex-direction:column}.stats{width:100%}.ladder .head{font-size:8.5px}}

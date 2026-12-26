@@ -8,6 +8,7 @@
      row, the app's own rule. 80% is the user's criterion, not a published norm.
    - Ready plans follow the child's test plan when there is one (its sounds' current, next and last levels), else the
      usual order of acquisition (early, middle, late sounds) at the words level.
+   - A sound's next level joins the plan by itself when the present one is achieved (assets/plan-sync.js).
    - Saving the window's goals updates the engine (ArticulationTherapy.fromGoals); a new test plan writes its goals here. */
 ((root) => {
   'use strict';
@@ -98,21 +99,11 @@
   /** The app's own percentages: for each short goal, the mean of its zones' latest scores, from the graded sessions
    *  of that part; achieved when every zone reached 80% twice in a row (the engine's rule). */
   function estimate(child) {
-    const engine = T(); if (!child?.id || !engine) return {};
-    const out = {}, plan = engine.planOf(child.id);
-    for (const [id, item] of build().byId) {
-      const part = item.level || 'approaches', key = item.pattern || engine.PARTS[part]?.id(item.letter);
-      if (!key) continue;
-      const record = engine.recordIn(part, child.id); if (!record?.progress?.attempts?.length) continue;
-      const sound = plan?.sounds.find(entry => entry.letter === item.letter);
-      const zones = item.pattern ? [plan?.patterns.find(entry => entry.id === item.pattern)?.approach || 'pairs'] : part === 'words' && sound?.words?.length ? sound.words : engine.PARTS[part].zones;
-      const states = zones.map(zone => engine.zoneState(record, part, key, zone)).filter(state => state.sessions);
-      if (!states.length) continue;
-      const attempts = record.progress.attempts.filter(entry => String(entry.sound) === String(key) && zones.includes(entry.zone)), last = attempts.map(entry => entry.date).filter(Boolean).sort().at(-1) || null;
-      const reached = states.length === zones.length && states.every(state => state.reached);
-      out[id] = { percent: Math.round(states.reduce((n, state) => n + (state.last || 0), 0) / states.length), sessions: attempts.length, streak: reached ? 2 : 0, achieved: reached ? last : null, last, history: [] };
-    }
-    return out;
+    if (!child) return {};
+    // On the app's own pages: this device's sessions and the saved numbers. On the clinic board: the numbers the app saved
+    // with the child (assets/plan-sync.js, assets/clinic.js).
+    const numbers = T()?.numbersOf?.(child) || child.summary?.goals || {};
+    return Object.fromEntries(Object.entries(numbers).filter(([id]) => build().byId.has(id)));
   }
   /** Suggested next goals: after an achieved level, the next level of the same sound not in the plan yet. */
   function suggest(planIds, achievedIds, limit = 4) {

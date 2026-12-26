@@ -1,7 +1,7 @@
 /* Today's session inside the parts (assets/today.js), in the games' warm flat style: cream paper, thin brown lines. */
 .today-offer{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:#3b2a1a59}
 .today-card{display:flex;flex-direction:column;align-items:center;gap:8px;width:min(100%,340px);padding:20px 22px 16px;border:3px solid var(--ink,#5b4030);border-radius:28px;background:#fff8ea;color:var(--ink,#5b4030);text-align:center;box-shadow:0 8px 0 #d9c4a0}
-.today-kicker{display:flex;align-items:center;gap:6px;margin:0;font-weight:800;font-size:17px}.today-kicker svg{width:24px;height:24px;fill:#f0b63b;stroke:var(--ink,#5b4030);stroke-width:1.6}
+.today-kicker{display:flex;align-items:center;gap:6px;margin:0;font-weight:800;font-size:17px}.today-kicker svg{width:24px;height:24px;fill:#2f9fd0;stroke:var(--ink,#5b4030);stroke-width:1.6}
 .today-target{font-size:clamp(56px,14vh,88px);line-height:1.05}.today-target.long{font-size:clamp(30px,6vh,40px);line-height:1.6}
 .today-what{margin:0;font-size:16px;color:#7a5c40}
 .today-play{display:grid;place-items:center;width:96px;height:96px;margin-top:6px;border:4px solid var(--ink,#5b4030);border-radius:50%;background:#9fc378;box-shadow:0 5px 0 #6f9150;cursor:pointer}
@@ -13,12 +13,12 @@
 .today-timer{position:fixed;z-index:70;bottom:max(10px,env(safe-area-inset-bottom));right:max(10px,env(safe-area-inset-right));width:40px;height:40px;border-radius:50%;background:#fff8eae6;pointer-events:none;box-shadow:0 0 0 2px var(--ink,#5b4030)}
 .today-timer svg{width:100%;height:100%;transform:rotate(-90deg)}
 .today-timer circle{fill:none;stroke-width:6}.today-timer .track{stroke:#ead9bb}.today-timer .fill{stroke:#9fc378;stroke-linecap:round;transition:stroke-dasharray 1s linear}
-.today-timer.over .fill{stroke:#f0b63b}.today-timer.over{animation:today-glow 2.4s ease-in-out infinite}
-@keyframes today-glow{50%{box-shadow:0 0 0 2px var(--ink,#5b4030),0 0 0 8px #f0b63b55}}
+.today-timer.over .fill{stroke:#2f9fd0}.today-timer.over{animation:today-glow 2.4s ease-in-out infinite}
+@keyframes today-glow{50%{box-shadow:0 0 0 2px var(--ink,#5b4030),0 0 0 8px #2f9fd055}}
 
 .today-strip{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 16px;margin:6px 0 10px;padding:10px 12px;border:2px dashed #c9a27a;border-radius:18px;background:#fffaf0}
 .today-stars{display:flex;gap:4px}.today-stars i{display:grid;width:34px;height:34px}.today-stars svg{width:100%;height:100%;fill:#efe3cd;stroke:#b99b78;stroke-width:1.4}
-.today-stars i.on svg{fill:#f0b63b;stroke:var(--ink,#5b4030)}
+.today-stars i.on svg{fill:#2f9fd0;stroke:var(--ink,#5b4030)}
 .today-stars i.on:last-of-type{animation:today-pop .6s ease-out}
 .today-next{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:6px 18px;border:3px solid var(--ink,#5b4030);border-radius:18px;background:#9fc378;color:var(--ink,#5b4030);font:inherit;font-weight:800;font-size:17px;box-shadow:0 4px 0 #6f9150;cursor:pointer}
 .today-next b{font-size:26px;line-height:1}.today-next b.long{font-size:17px}.today-next svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -27,9 +27,11 @@
 @media (prefers-reduced-motion:reduce){.today-timer.over,.today-stars i.on:last-of-type{animation:none}.today-timer .fill{transition:none}}
 /* A new sticker at the end of today's session (assets/today.js). */
 .today-sticker{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 12px;text-align:center}
-.today-sticker b{font-size:18px;color:#8a5a00}
-.today-sticker-badge{position:relative;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#fff3cf;border:4px dashed #f0b63b;color:#8a5a00;font-size:40px;font-weight:800;line-height:1;box-shadow:0 8px 20px #f0b63b55;animation:today-sticker-in .5s cubic-bezier(.2,.7,.2,1) both}
-.today-sticker-badge svg{width:40px;height:40px;fill:#f0b63b;stroke:#b27b10}
+.today-sticker b{font-size:18px;color:#0b5f86}
+.today-sticker-badge{position:relative;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#e3f2fa;border:4px dashed #2f9fd0;color:#0b5f86;font-size:40px;font-weight:800;line-height:1;box-shadow:0 8px 20px #2f9fd055;animation:today-sticker-in .5s cubic-bezier(.2,.7,.2,1) both}
+.today-sticker-badge svg{width:40px;height:40px;fill:#2f9fd0;stroke:#0b5f86}
 .today-sticker-badge i{position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;pointer-events:none}
 @keyframes today-sticker-in{0%{opacity:0;transform:scale(.4) rotate(-15deg)}70%{opacity:1;transform:scale(1.08) rotate(4deg)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.today-sticker-badge{animation:none}}
+
+.today-message{background:#d3ecf8;box-shadow:0 4px 0 #8fbdd4}

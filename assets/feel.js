@@ -30,7 +30,7 @@
     const box = node.getBoundingClientRect(), layer = doc.createElement('div'), reach = Math.max(box.width, box.height) * (big ? 0.9 : 0.6) + 18;
     layer.className = 'feel-burst'; layer.setAttribute('aria-hidden', 'true');
     layer.style.left = `${box.left + box.width / 2}px`; layer.style.top = `${box.top + box.height / 2}px`;
-    const colours = ['#f59e0b', '#22c55e', '#38bdf8', '#f472b6', '#a78bfa', '#facc15', '#fb7185', '#34d399'];
+    const colours = ['#2f9fd0', '#22c55e', '#38bdf8', '#f472b6', '#a78bfa', '#7cc8ea', '#fb7185', '#34d399'];
     (big ? [...colours, ...colours] : colours).forEach((colour, i, all) => {
       const dot = doc.createElement('i'), angle = (i / all.length) * Math.PI * 2, far = big && i % 2 ? reach * 1.3 : reach;
       dot.style.background = colour; layer.append(dot);
@@ -45,7 +45,7 @@
   function react(kind, button) {
     SOUNDS[kind]();
     streak = kind === 'right' ? streak + 1 : 0;
-    if (kind === 'right') { burst(button); play(character(), 'feel-hop'); if (streak % 3 === 0) burst(character() || button, true); }
+    if (kind === 'right') { burst(button); play(character(), 'feel-hop'); if (streak % 3 === 0) { burst(character() || button, true); root.ArticulationPraise?.say(350); } }
     else if (kind === 'again') play(character(), 'feel-nudge');
   }
   doc.addEventListener('click', event => {

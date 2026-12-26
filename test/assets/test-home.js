@@ -11,7 +11,7 @@
  function decorate(){
   const child=activeChild(),shared=globalThis.ArticulationChildren?.active?.();
   if(child){const a=aggregate(),date=caseDate(activeAssessment());ring(a.recorded,allProbes.length);
-   tile('continueAssessment','next',a.recorded?'متابعة الفحص':'ابدأ الفحص',a.recorded?`${allProbes.length-a.recorded} بندًا متبقيًا`:'٨٤ كلمة');
+   tile('continueAssessment','next',a.recorded?'متابعة الفحص':'ابدأ الفحص',a.recorded?`${allProbes.length-a.recorded} بندًا متبقيًا`:'84 كلمة');
    tile('homeNewAssessment','plus','فحص جديد','بعد فترة تدريب');tile('homeReports','report','التقارير',date);$('homeProgress').textContent=`فحص ${date} · بنود مسجّلة`;}
   /* The app's child, not tested yet: one tap makes their test record (linked by the shared id). */
   const other=!!shared&&(!child||(child.sharedId!==shared.id&&globalThis.ArticulationChildren.sameName(child.name)!==globalThis.ArticulationChildren.sameName(shared.name)));
@@ -23,7 +23,7 @@
  $('startSharedButton').onclick=()=>{
   const shared=globalThis.ArticulationChildren?.active?.();if(!shared)return;
   const known=$('startSharedButton').dataset.known;
-  if(known?selectCase(known):createChild(shared.name))showPage(known?'home':'details');
+  if(known?selectCase(known):createChild(shared.name)){if(!known)globalThis.ArticulationClinic?.fillBirth?.(globalThis.SuiteChild?.of(shared.name).birth);showPage(known?'home':'details');}
  };
  const base=refreshHome;
  refreshHome=function(){base();decorate();};

@@ -11,7 +11,7 @@
  <link rel="icon" type="image/png" sizes="16x16" href="../icons/favicon-16.png">
  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png">
  <link rel="stylesheet" href="syllables.css">
- <script src="../assets/children.js"></script>
+ <script src="../assets/children.js"></script><script src="../assets/therapy.js"></script><script src="../assets/plan-sync.js"></script>
  <script type="module" src="syllables.js"></script>
 </head>
 <body data-entry="matching">
@@ -77,13 +77,13 @@
  <footer id="contact-footer" class="contact-footer" dir="ltr"><span>SPEECH AND LANGUAGE PATHOLOGY</span><strong>Ahmad Ghanem</strong><span>Latakia - Syria</span><a href="mailto:slp.ahmadghanem@gmail.com">slp.ahmadghanem@gmail.com</a></footer>
  <dialog id="setup-dialog" aria-labelledby="setup-title"><form id="setup-form">
   <div class="dialog-heading"><h2 id="setup-title">إعداد التدريب</h2><button type="button" class="icon" data-icon="close" data-close aria-label="إغلاق"></button></div>
-  <fieldset><legend>الحروف <span class="muted">حتى ٣</span></legend><div id="letter-picker" class="letter-picker"></div></fieldset>
+  <fieldset><legend>الحروف <span class="muted">حتى 3</span></legend><div id="letter-picker" class="letter-picker"></div></fieldset>
   <fieldset><legend>نوع المقطع</legend><div id="setup-modes" class="segments" role="group" aria-label="نوع المقطع"></div></fieldset>
   <p id="setup-note" class="setup-note"></p>
   <button id="start-button" class="primary" type="submit"><span data-icon="play" aria-hidden="true"></span><span>ابدأ</span></button>
  </form></dialog>
  <dialog id="history-dialog" aria-labelledby="history-title"><div class="dialog-heading"><h2 id="history-title">نتائج الاختبارات</h2><button type="button" class="icon" data-icon="close" data-close aria-label="إغلاق"></button></div><p class="muted">محفوظة على هذا الجهاز.</p><div id="history-list"></div></dialog>
- <dialog id="rewards-dialog" aria-labelledby="rewards-title"><div class="dialog-heading"><h2 id="rewards-title">نجوم التشجيع</h2><button type="button" class="icon" data-icon="close" data-close aria-label="إغلاق"></button></div><div class="reward-controls"><button id="reward-target" class="secondary">٥ نجوم</button><button id="clear-rewards" class="icon" data-icon="restart" aria-label="إعادة النجوم"></button></div><div id="reward-stars" class="reward-stars"></div><p id="reward-message" class="status" aria-live="polite"></p></dialog>
+ <dialog id="rewards-dialog" aria-labelledby="rewards-title"><div class="dialog-heading"><h2 id="rewards-title">نجوم التشجيع</h2><button type="button" class="icon" data-icon="close" data-close aria-label="إغلاق"></button></div><div class="reward-controls"><button id="reward-target" class="secondary">5 نجوم</button><button id="clear-rewards" class="icon" data-icon="restart" aria-label="إعادة النجوم"></button></div><div id="reward-stars" class="reward-stars"></div><p id="reward-message" class="status" aria-live="polite"></p></dialog>
  <audio id="syllable-audio" preload="none"></audio>
  <noscript><p>يرجى تفعيل JavaScript لعرض المقاطع.</p></noscript>
 </body>

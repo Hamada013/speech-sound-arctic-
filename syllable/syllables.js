@@ -21,6 +21,8 @@ const paths = {
 const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.play}</svg>`;
 function icons(root = document) { root.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon); }); }
 icons();
+/* On a family's device: only the plan's sounds; every sound for a child without a plan (assets/plan-sync.js). */
+const homeIds = window.ArticulationTherapy?.family?.() && window.ArticulationTherapy.homeSounds('syllables', window.ArticulationChildren?.active()?.id), HOME = homeIds?.length ? homeIds : null;
 const title = kind => ({practice:'تدريب المقاطع',matching:'مطابقة المقاطع',listening:'اختبار الاستماع',production:'اختبار الإنتاج'})[kind];
 const STORE_KEY = 'articulation-syllable-results-v1';
 let storageFault = false;
@@ -29,7 +31,7 @@ try {
     const saved = localStorage.getItem(STORE_KEY);
     if (saved) { const parsed = JSON.parse(saved); if (!Array.isArray(parsed.sessions) || !parsed.sessions.every(validSession)) throw new Error('Invalid store'); store = parsed; }
 } catch { storageFault = true; showError('تعذر قراءة النتائج المحفوظة. التدريب متاح، ولم تُستبدل بياناتك.'); }
-const state = { kind:'practice', screen:'home', letters:[2], mode:'cv', filter:'all', page:0, setup:null, session:null, result:null,
+const state = { kind:'practice', screen:'home', letters:[HOME ? Number(HOME[0]) : 2], mode:'cv', filter:'all', page:0, setup:null, session:null, result:null,
     generation:0, heard:false, imagesReady:false, playing:false, busy:false, cueUnsaved:false, matching:null, selectedSource:null, rewards:Array(5).fill(false) };
 const audio = $('#syllable-audio');
 let playToken = 0, playResolve = null, playTimer = null, roundTimer = null;
@@ -84,7 +86,7 @@ function openSetup(kind) {
 }
 function renderSetup() {
     $('#letter-picker').replaceChildren();
-    for (const letter of CONSONANTS) {
+    for (const letter of CONSONANTS.filter(letter => !HOME || HOME.includes(String(letter.id)))) {
         const selected = state.setup.letters.includes(letter.id), button = document.createElement('button');
         button.type = 'button'; button.textContent = letter.char; button.dataset.letter = letter.id;
         button.setAttribute('aria-label',`حرف ${letter.char}`); button.setAttribute('aria-pressed',String(selected));

@@ -6,7 +6,7 @@
 <title>تدريب النطق</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/accounts.css"><link rel="stylesheet" href="assets/parent-gate.css">
-<script src="assets/children.js" defer></script><script src="assets/parent-gate.js" defer></script><script src="assets/accounts.js" data-app="articulation" defer></script><script src="assets/therapy.js" defer></script><script src="assets/results.js" defer></script><script src="assets/clinic.js" defer></script><script src="assets/intervention-goals.js" defer></script><script src="assets/intervention.js" defer></script><script src="assets/speech-sync.js" data-app="articulation" defer></script><script src="assets/speech-entry.js" data-app="articulation" defer></script><script src="assets/nav.js" defer></script>
+<script src="assets/children.js" defer></script><script src="assets/parent-gate.js" defer></script><script src="assets/accounts.js" data-app="articulation" defer></script><script src="assets/therapy.js" defer></script><script src="assets/plan-sync.js" defer></script><script src="assets/results.js" defer></script><script src="assets/clinic.js" defer></script><script src="assets/intervention-goals.js" defer></script><script src="assets/intervention.js" defer></script><script src="assets/speech-sync.js" data-app="articulation" defer></script><script src="assets/speech-entry.js" data-app="articulation" defer></script><script src="assets/nav.js" defer></script>
 <style>
 :root{--ink:#22445a;--muted:#5c7285;--line:#dceaf4;--green:#3f9a6c}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}[hidden]{display:none!important}
@@ -44,10 +44,10 @@ nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
 .app-icon svg{width:30px;height:30px;color:#fff}
 .app-text{display:flex;flex-direction:column;gap:1px}.app-text b{font-size:19px}.app-text small{font-size:13px;color:var(--muted)}
 .app-bar{position:absolute;inset:auto 14px 12px 14px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--c) 14%,#fff)}.app-bar i{display:block;height:100%;width:var(--p,0%);border-radius:3px;background:var(--c);transition:width .9s cubic-bezier(.2,.9,.3,1)}
-.app-bar[hidden]{display:none}.app-score{position:absolute;top:14px;left:14px;font-size:13px;font-weight:800;color:var(--c)}
+.app-bar[hidden]{display:none}.app-score{position:absolute;top:14px;inset-inline-end:14px;font-size:13px;font-weight:800;color:var(--c)}
 .app.test-card{grid-column:1 / -1;flex-direction:row;align-items:center;min-height:96px;gap:14px}.app.test-card .app-bar{inset-inline-start:84px}
 a.app:hover{transform:translateY(-3px)}a.app:active{transform:scale(.96)}a.app:active .app-icon{transform:rotate(-6deg) scale(1.06)}.app-icon{transition:transform .2s}
-nav .app.locked{opacity:.45;filter:saturate(.3)}nav .app.locked .app-score{display:none}
+nav .app.not-yet{display:none!important}nav .app.locked{opacity:.45;filter:saturate(.3)}nav .app.locked .app-score{display:none}
 @media (prefers-reduced-motion:no-preference){
  .hero,.today,nav .app{animation:home-rise .55s cubic-bezier(.2,.9,.3,1) both}
  .today{animation-delay:.05s}nav .app:nth-child(1){animation-delay:.08s}nav .app:nth-child(2){animation-delay:.13s}nav .app:nth-child(3){animation-delay:.18s}nav .app:nth-child(4){animation-delay:.23s}nav .app:nth-child(5){animation-delay:.28s}nav .app:nth-child(6){animation-delay:.33s}nav .app:nth-child(7){animation-delay:.38s}
@@ -76,8 +76,8 @@ nav .app.locked{opacity:.45;filter:saturate(.3)}nav .app.locked .app-score{displ
 .task{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;width:100%;min-height:108px;padding:10px 6px 8px;border:2px solid transparent;border-radius:20px;background:#ffffffeb;color:var(--ink);text-align:center;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}.task:active{transform:scale(.95)}
 .task svg.part{width:24px;height:24px;color:var(--green)}.task b{font-size:34px;line-height:1.15}.task b.long{font-size:18px;line-height:2.1}.task small{font-size:12px;line-height:1.3;color:var(--muted)}
 .task .star{position:absolute;top:6px;left:6px;width:22px;height:22px;fill:#eef3f7;stroke:#c3d2dc;stroke-width:1.4}
-.task.done{border-color:#cfe8d9;background:#f3faf6}.task.done .star{fill:#f0b63b;stroke:#b27b10}
-.task.next{border-color:#f0b63b;background:#fff;box-shadow:0 0 0 4px #f0b63b33}
+.task.done{border-color:#cfe8d9;background:#f3faf6}.task.done .star{fill:#2f9fd0;stroke:#0b5f86}
+.task.next{border-color:#2f9fd0;background:#fff;box-shadow:0 0 0 4px #2f9fd033}
 .today-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
 #today-go,#today-more{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#2c7a53;box-shadow:0 6px 16px #0002}#today-go svg{width:22px;height:22px;fill:#2c7a53;stroke:#2c7a53}.today-end{color:#fff!important}.mini-days i{background:#ffffff40!important}.mini-days i[data-done="1"]{background:#bfe8cf!important}.mini-days i[data-done="2"]{background:#fff!important}.mini-days i.now{box-shadow:0 0 0 2px #fff!important}
 .today-end{margin:0;font-weight:700;color:var(--green)}
@@ -90,7 +90,7 @@ nav .app.locked{opacity:.5;box-shadow:none}.lock-badge{position:absolute;top:10p
 /* Phones held sideways: a smaller title and all five parts in one row. */
 @media (orientation:landscape) and (max-height:520px){body.has-plan .hero{display:none}.today{width:min(100%,960px);display:grid;grid-template-columns:1fr auto;gap:0 14px;align-items:center;padding:10px 14px}.today-head{grid-column:1 / -1;margin-bottom:6px}.task{min-height:84px;flex-direction:row;justify-content:center;gap:8px}.task b{font-size:30px}.today-foot{flex-direction:column;margin:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style><link rel="stylesheet" href="assets/nav.css"><link rel="stylesheet" href="assets/intervention.css"><link rel="stylesheet" href="assets/clinic.css"><link rel="stylesheet" href="assets/home.css">
+</style><link rel="stylesheet" href="assets/nav.css"><link rel="stylesheet" href="assets/intervention.css"><link rel="stylesheet" href="assets/clinic.css"><link rel="stylesheet" href="assets/home.css"><link rel="stylesheet" href="assets/home-message.css"><script defer src="assets/home-message.js"></script>
 <link rel="stylesheet" href="assets/fun-things.css"><link rel="stylesheet" href="assets/fun-transitions.css"><script defer src="assets/fun-things.js"></script><script defer src="assets/fun-transitions.js"></script><script defer src="assets/fun-visitors.js" data-calm="body > main"></script>
 </head><body>
 <header>
@@ -101,8 +101,7 @@ nav .app.locked{opacity:.5;box-shadow:none}.lock-badge{position:absolute;top:10p
  <section class="hero"><span id="hero-face" class="hero-face"><img src="assets/logo.webp" alt=""></span><div><p id="hero-hello">مع حمادة</p><h1>تدريب النطق</h1></div></section>
  <section id="today" class="today" hidden aria-labelledby="today-title">
   <div class="today-head"><h2 id="today-title">تدريب اليوم</h2><span id="today-time" class="today-time"></span><span class="grow"></span>
-   <a id="today-plan" class="icon" href="plan/index.html" aria-label="الخطة العلاجية" title="الخطة العلاجية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h4v-4h4v-4h4V8h4"/><path d="M19 8V3l3 1.5L19 6"/></svg></a>
-   <button id="unlock" class="icon" type="button" aria-pressed="false" aria-label="وضع المعالج: فتح كل الأجزاء" title="وضع المعالج"></button></div>
+   <a id="today-plan" class="icon" href="plan/index.html" aria-label="الخطة العلاجية" title="الخطة العلاجية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h4v-4h4v-4h4V8h4"/><path d="M19 8V3l3 1.5L19 6"/></svg></a></div>
   <ol id="today-list" class="today-list"></ol>
   <div class="today-foot"><button id="today-go" class="primary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg><span>ابدأ جلسة اليوم</span></button><p id="today-end" class="today-end" hidden></p><button id="today-more" class="primary" type="button" hidden>تدريب ثانٍ</button><div id="today-days" class="mini-days" role="img"></div></div>
  </section>
@@ -113,7 +112,7 @@ nav .app.locked{opacity:.5;box-shadow:none}.lock-badge{position:absolute;top:10p
   <a class="app" href="words/index.html" data-part="words" style="--c:#2a78d6"><span class="app-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4Z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="app-text"><b>الكلمات</b><small>جزيرة الكلمات</small></span><span class="app-score" hidden></span><span class="app-bar" hidden><i></i></span></a>
   <a class="app" href="phrases/index.html" data-part="phrases" style="--c:#eb6834"><span class="app-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h9v7H6l-3 3Z"/><path d="M12 9h9v7h-1v3l-3-3h-5Z"/></svg></span><span class="app-text"><b>العبارات</b><small>برج العبارات</small></span><span class="app-score" hidden></span><span class="app-bar" hidden><i></i></span></a>
   <a class="app" href="sentences/index.html" data-part="sentences" style="--c:#1baf7a"><span class="app-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M4 18h9"/></svg></span><span class="app-text"><b>الجمل</b><small>برج الجمل</small></span><span class="app-score" hidden></span><span class="app-bar" hidden><i></i></span></a>
-  <a class="app" href="stories/index.html" data-part="stories" style="--c:#b8860b"><span class="app-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2Zm0 0v14"/></svg></span><span class="app-text"><b>القصص</b><small>كتاب لكل صوت</small></span><span class="app-score" hidden></span><span class="app-bar" hidden><i></i></span></a>
+  <a class="app" href="stories/index.html" data-part="stories" style="--c:#9f1239"><span class="app-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2Zm0 0v14"/></svg></span><span class="app-text"><b>القصص</b><small>كتاب لكل صوت</small></span><span class="app-score" hidden></span><span class="app-bar" hidden><i></i></span></a>
   <a class="app" href="approaches/index.html" data-part="approaches" style="--c:#b5487a"><span class="app-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="8" height="14" rx="2"/><rect x="14" y="5" width="8" height="14" rx="2"/><path d="M11 12h2"/></svg></span><span class="app-text"><b>المناهج</b><small>الأزواج والدورات</small></span><span class="app-score" hidden></span><span class="app-bar" hidden><i></i></span></a>
  </nav>
  <section id="offline" class="offline" aria-labelledby="offline-title" hidden>
@@ -202,20 +201,21 @@ document.addEventListener('DOMContentLoaded', () => {
   /* An app opens for the active child; with none chosen yet, the accounts window comes first. */
   /* ---------- Today's session and the locks (assets/therapy.js) ---------- */
   const T = window.ArticulationTherapy, icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${T.ICONS[name]}</svg>`;
-  const digits = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const digits = n => String(n);
   let after = null;
   function drawToday() {
     const child = Children.active(), info = child && T ? T.day(child.id) : null, open = !info || T.therapistOpen(), parts = info ? T.partsOf(info.view) : null;
     document.body.classList.toggle('has-plan', !!info); $('today').hidden = !info;
     document.querySelectorAll('nav a.app[data-part]').forEach(link => {
-      const locked = !open && !parts.has(link.dataset.part);
+      // A family's device: nothing is locked; a part where the plan has no sound yet is not shown (assets/plan-sync.js).
+      const home = T?.family() && T.PARTS[link.dataset.part] ? T.homeSounds(link.dataset.part, child?.id) : null; link.classList.toggle('not-yet', !!home && !home.length);
+      const locked = !open && !T.family() && !parts.has(link.dataset.part);
       link.classList.toggle('locked', locked);
       if (locked && !link.querySelector('.lock-badge')) link.insertAdjacentHTML('beforeend', `<span class="lock-badge" aria-hidden="true">${icon('lock')}</span>`);
       if (!locked) link.querySelector('.lock-badge')?.remove();
       if (locked) link.setAttribute('aria-description', 'مقفل: خارج الخطة'); else link.removeAttribute('aria-description');
     });
     if (!info) return;
-    $('unlock').innerHTML = icon(open ? 'open' : 'lock'); $('unlock').setAttribute('aria-pressed', String(open));
     const session = info.open || info.sessions.at(-1), list = session?.activities || [], next = list.find(a => !a.done);
     $('today-time').textContent = `${digits(list.length * T.MINUTES)} د`;
     $('today-list').style.setProperty('--n', Math.max(1, list.length));
@@ -248,7 +248,6 @@ document.addEventListener('DOMContentLoaded', () => {
     T.setTherapist(true); drawToday(); const then = after; after = null; if (then) location.href = then;
   });
   $('gate-cancel').onclick = () => { after = null; $('gate').close(); };
-  $('unlock').onclick = () => { if (T.therapistOpen()) { T.setTherapist(false); drawToday(); } else gate(null); };
   document.querySelectorAll('a.app').forEach(link => link.addEventListener('click', event => {
     if (link.classList.contains('locked')) { event.preventDefault(); gate(link.href); return; }
     if (Children.active()) return;
@@ -273,7 +272,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function showOffline(state, text) {
     const done = state && state.saved >= state.total;
     $('offline').classList.toggle('saved', !!done);
-    $('offline-status').textContent = text || (done ? 'محفوظ على هذا الجهاز ✓ يعمل دون اتصال.' : state ? `محفوظ ${digits(Math.floor(state.saved / state.total * 100))}% · أكمل الحفظ` : 'احفظ التطبيق كله على هذا الجهاز ليعمل دون اتصال (نحو ١٥٠ MB).');
+    $('offline-status').textContent = text || (done ? 'محفوظ على هذا الجهاز ✓ يعمل دون اتصال.' : state ? `محفوظ ${digits(Math.floor(state.saved / state.total * 100))}% · أكمل الحفظ` : 'احفظ التطبيق كله على هذا الجهاز ليعمل دون اتصال (نحو 150 MB).');
     $('offline-go').hidden = !!done; $('offline-go').textContent = state && state.saved ? 'أكمل' : 'حفظ';
   }
   const activeWorker = async () => { const reg = await navigator.serviceWorker.getRegistration('./'); return reg && new URL(reg.active?.scriptURL || reg.installing?.scriptURL || 'x:', location.href).pathname.endsWith('/sw.js') && reg.scope === new URL('./', location.href).href ? reg : null; };
@@ -300,6 +299,8 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   void offlineInit();
   window.addEventListener('pageshow', () => { Children.reload(); drawAccount(); drawToday(); drawHero(); });
+  // The clinic's goals reached this family's device (assets/clinic.js), or the plan grew: draw today again.
+  window.addEventListener('articulation-plan', () => { drawToday(); drawHero(); });
   drawAccount(); drawToday(); drawHero();
 });
 </script>

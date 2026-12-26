@@ -34,7 +34,7 @@
 .ap-card{--size:min(calc((100vw - 60px) / var(--n,2) - 12px),calc(100dvh - 250px),300px);position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;width:var(--size);padding:8px;border:4px solid var(--ink);border-radius:24px;background:#fffaf0;box-shadow:0 6px 0 #d9c4a0;transition:transform .25s,box-shadow .25s}
 .ap-card img{display:block;width:100%;aspect-ratio:1;border-radius:16px;background:#fff}
 .ap-word{font-size:clamp(16px,2.6vw,24px);font-weight:800;color:var(--ink)}
-.ap-card.lift{transform:translateY(-14px) scale(1.04);box-shadow:0 0 0 6px #f0b63b,0 16px 0 #d9c4a0}
+.ap-card.lift{transform:translateY(-14px) scale(1.04);box-shadow:0 0 0 6px #2f9fd0,0 16px 0 #d9c4a0}
 .ap-card.right{box-shadow:0 0 0 7px #9fc378,0 6px 0 #d9c4a0}
 .ap-card.wrong{animation:ap-shake .45s}
 /* The listener heard the other word: that picture jumps up, puzzled. */

@@ -1,5 +1,5 @@
 /* The reports page, on top of ../plan/plan.css (bar, cards, legends). Part colours are fixed everywhere:
-   test teal, syllables purple, words blue, phrases orange, sentences green, stories dark gold, approaches magenta. */
+   test teal, syllables purple, words blue, phrases orange, sentences green, stories dark red, approaches magenta. */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:4px 14px 4px 12px;border:1px solid var(--line);border-radius:22px;background:#fff;font-weight:700;font-size:15px}
 .chip i{width:12px;height:12px;border-radius:50%;background:var(--c)}
@@ -37,3 +37,13 @@
 
 @media (max-width:520px){.combo .l{font-size:20px}.combo .b{font-size:10px}.combo .c{min-height:34px}.pbar{grid-template-columns:1fr 44px}.pbar .t{grid-column:1 / -1;grid-row:2}}
 @media print{.chips{display:none}}
+
+/* Goals over the days, and practice at home (2026-12-26). */
+.legend-row b{color:var(--ink)}
+.goals-list{display:flex;flex-direction:column;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.goals-list li{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:8px 12px;border-radius:14px;background:#f6fafc}
+.goals-list li small{color:var(--muted)}.goals-list li b{grid-row:1 / span 2;grid-column:2;align-self:center}.goals-list li.done{background:var(--soft)}.goals-list li.done :is(b,small){color:#2c7a53}
+.hbars{display:flex;flex-direction:column;gap:8px}.hbar{display:grid;grid-template-columns:44px 1fr 56px;align-items:center;gap:10px}.hbar>b{font-size:22px;text-align:center}.hbar .n{direction:ltr;font-size:14px;font-weight:700;text-align:center}
+.hbar .t{display:flex;gap:2px;height:18px;border-radius:9px;background:var(--pale);overflow:hidden}.hbar .t i{border-radius:4px}.hbar .ok,.h-ok{background:#1baf7a}.hbar .again,.h-again{background:#2f9fd0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media print{main{width:100%;padding:0;gap:10px}.card{padding:12px}.chart svg{max-height:75mm}}

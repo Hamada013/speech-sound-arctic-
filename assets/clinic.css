@@ -25,3 +25,26 @@ body.artic-parents .grade:not([id]) span{display:block;font-size:15px;font-weigh
 .artic-character-row img{width:120px;height:120px;object-fit:contain}
 .artic-character-row b{font-size:22px}
 :is(.artic-character-row button):not(:disabled):active{scale:.96}
+
+/* 2026-12-26. Parents never see percentages or results. */
+body.artic-parents :is(.app-score,.app-bar,#done-result){display:none!important}
+/* No yellow in the plan window's «suggested» state or the parent gate. */
+.voc-status,.voc-status[data-state="suggested"]{background:#e3f2fa;color:#0b5f86}
+.voc-plan-summary div:nth-child(3) strong,.voc-plan-group[data-state="suggested"] h4{color:#0b5f86}
+.voc-plan-group[data-state="suggested"]{background:#f1f8fc;border-color:#c3dfee}
+.voc-plan-report-bar i[data-state="suggested"]{background:#2f9fd0}
+.parent-gate-equation strong{color:#0b5f86}.parent-gate-choices button:nth-child(3){background:#e3f2fa;color:#0b5f86}.parent-gate button:focus-visible{outline-color:#0284c7}
+/* Part pages: the child's head in a normal bar; on phones the head alone (the name is in the menu), no logo and no cloud,
+   so every button fits a small phone. The cloud stays on the home page, sync runs by itself. */
+.topbar .account>#account-face{flex:none}
+.topbar #account-face .suite-account-avatar{width:40px;height:40px;padding:5px;margin:0}
+@media (max-width:600px){
+ .topbar .brand,:is(.topbar,.bar,.app-header) [data-speech-sync]{display:none!important}
+ .topbar .tools{flex:1;justify-content:space-between;gap:0}.topbar .account{flex:none;max-width:none;padding:3px;border:0;background:transparent}
+ .topbar .account:has(#account-face:not([hidden])) #account-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .bar{flex-wrap:wrap;justify-content:space-between;row-gap:0}.bar h1{order:9;flex:1 0 100%;text-align:center;padding-bottom:4px}
+}
+@media (max-width:380px){
+ .topbar #install{display:none!important}
+ .app-header .app-brand{display:none}.app-header .header-controls{flex:1;justify-content:space-between}
+}

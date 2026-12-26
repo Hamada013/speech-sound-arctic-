@@ -52,7 +52,9 @@
       if (item === '-') { list.append(Object.assign(document.createElement('li'), { className: 'nav-sep', role: 'separator' })); continue; }
       const [id, label, path] = item;
       if (id === 'plan' && !info) continue;
-      const li = document.createElement('li'), link = document.createElement('a'), locked = !!info && !open && id !== 'home' && id !== 'reports' && id !== 'plan' && !parts.has(id);
+      // At home: only the parts the child may practise now, never the test, approaches, reports or plan.
+      if (T.family?.() && (['test', 'approaches', 'reports', 'plan'].includes(id) || (T.PARTS[id] && T.homeSounds(id, child?.id)?.length === 0))) continue;
+      const li = document.createElement('li'), link = document.createElement('a'), locked = !!info && !open && !T.family?.() && id !== 'home' && id !== 'reports' && id !== 'plan' && !parts.has(id);
       link.href = T.url(path); link.innerHTML = `${icon(id)}<span>${label}</span>${locked ? `<i class="nav-lock">${icon('lock')}</i>` : ''}`;
       if (same(path)) { link.setAttribute('aria-current', 'page'); link.classList.add('current'); }
       if (locked) { link.classList.add('locked'); link.setAttribute('aria-disabled', 'true'); link.removeAttribute('href'); link.setAttribute('aria-description', 'مقفل: خارج الخطة. يفتحه المعالج من الصفحة الرئيسية'); }

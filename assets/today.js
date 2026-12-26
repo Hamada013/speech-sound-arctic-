@@ -44,6 +44,7 @@ window.ArticulationToday = (() => {
   function done(part, id, zones) {
     const panel = document.querySelector('#done .panel');
     panel?.querySelector('.today-strip')?.remove();
+    window.ArticulationPraise?.say(700);
     const result = T?.done(part, id, zones);
     if (!result) return null;
     stopTimer();
@@ -68,7 +69,7 @@ window.ArticulationToday = (() => {
     panel.insertBefore(box, panel.firstChild); chime();
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const badge = box.querySelector('.today-sticker-badge');
-    ['#f59e0b', '#22c55e', '#38bdf8', '#f472b6', '#a78bfa', '#facc15', '#fb7185', '#34d399'].forEach((colour, i) => {
+    ['#2f9fd0', '#22c55e', '#38bdf8', '#f472b6', '#a78bfa', '#7cc8ea', '#fb7185', '#34d399'].forEach((colour, i) => {
       const dot = document.createElement('i'), angle = i / 8 * Math.PI * 2; dot.style.background = colour; badge.append(dot);
       dot.animate([{ transform: 'translate(-50%,-50%) scale(.4)', opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(angle) * 60}px), calc(-50% + ${Math.sin(angle) * 60}px)) scale(1)`, opacity: 0 }], { duration: 700, easing: 'cubic-bezier(0.2, 0, 0, 1)', fill: 'forwards' });
     });
@@ -90,6 +91,10 @@ window.ArticulationToday = (() => {
       go.onclick = () => { location.href = T.url('index.html'); };
     }
     strip.append(go);
+    if (!next && T.therapistOpen()) { // the message for the parents opens on the home page (assets/home-message.js)
+      const message = document.createElement('button'); message.type = 'button'; message.className = 'today-next today-message'; message.textContent = 'رسالة الأهل';
+      message.onclick = () => { location.href = `${T.url('index.html')}#message`; }; strip.append(message);
+    }
     const row = panel.querySelector('.row');
     panel.insertBefore(strip, row);
     panel.querySelector('#done-again')?.addEventListener('click', () => strip.remove(), { once: true });

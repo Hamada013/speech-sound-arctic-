@@ -9,7 +9,8 @@
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   const svg = (tag, attrs = {}) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; };
   const seq = p => { const a = [238, 247, 241], b = [31, 122, 74], k = p / 100; return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(',')})`; };
-  const dateLabel = iso => new Date(`${iso}T12:00:00`).toLocaleDateString('ar-SY', { day: 'numeric', month: 'numeric' });
+  const dateLabel = iso => { const [y, m, d] = iso.slice(0, 10).split('-').map(Number); return `${d}/${m}`; };
+  const fullDate = iso => iso.slice(0, 10).split('-').map(Number).reverse().join('/');
   let picked = null;
   try { picked = JSON.parse(localStorage.getItem(PICK_KEY)); } catch {}
 
@@ -21,12 +22,12 @@
     const parts = child ? R.all(child.id) : [];
     $('empty').hidden = parts.length > 0; $('content').hidden = !parts.length; $('chips').hidden = !parts.length;
     $('empty-text').textContent = child ? 'لا توجد نتائج بعد. تُسجَّل النتائج حين يقيّم المعالج أثناء اللعب، أو من اختبار النطق.' : 'اختر طفلًا من الصفحة الرئيسية أولًا.';
-    $('when').textContent = parts.length ? `حتى ${dateLabel(T.today())}` : '';
+    $('when').textContent = parts.length ? `حتى ${fullDate(T.today())}` : '';
     if (!parts.length) return;
     const chosen = parts.filter(p => !Array.isArray(picked) || picked.includes(p.part));
     const shown = chosen.length ? chosen : parts;
     drawChips(parts, shown);
-    drawRings(shown); drawGrid(shown); drawPatterns(shown); drawProgress(shown); drawSessions(shown);
+    drawRings(shown); drawGrid(shown); drawPatterns(shown); drawProgress(shown); drawSessions(shown); drawGoals(child); drawHome(child);
   }
 
   function drawChips(parts, shown) {
@@ -117,21 +118,63 @@
     const days = [...new Set(series.flatMap(s => s.points.map(p => p.d)))].sort();
     $('progress-card').hidden = !days.length;
     if (!days.length) return;
-    $('legend').replaceChildren(...series.map(s => { const item = el('span'); item.style.setProperty('--c', s.part.color); item.append(el('i'), document.createTextNode(s.part.name)); return item; }));
-    const W = Math.max(300, $('chart').clientWidth || 600), H = 220, m = { l: 36, r: 14, t: 12, b: 28 };
+    lineChart($('chart'), $('legend'), series.map(s => ({ name: s.part.name, color: s.part.color, points: s.points })), 'التقدّم بالأيام');
+  }
+
+  /* One line per series over the days, the 80% goal dashed, the latest value beside each line and in the legend. */
+  function lineChart(box, legend, series, title) {
+    const days = [...new Set(series.flatMap(s => s.points.map(p => p.d)))].sort();
+    legend.replaceChildren(...series.map(s => { const item = el('span'); item.style.setProperty('--c', s.color); const value = el('b', '', `${s.points.at(-1).v}%`); value.dir = 'ltr'; item.append(el('i'), document.createTextNode(s.name), value); return item; }));
+    const W = Math.max(300, box.clientWidth || 600), H = 230, m = { l: 36, r: series.some(s => s.mark) ? 40 : 14, t: 12, b: 28 };
     const x = i => days.length < 2 ? (m.l + W - m.r) / 2 : m.l + i / (days.length - 1) * (W - m.l - m.r), y = v => m.t + (1 - v / 100) * (H - m.t - m.b);
-    const chart = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `التقدّم بالأيام. ${series.map(s => `${s.part.name}: آخر قيمة ${s.points.at(-1).v}%`).join('، ')}` });
+    const chart = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${title}. ${series.map(s => `${s.name}: ${s.points.at(-1).v}%`).join('، ')}` });
     const text = (attrs, value) => { const t = svg('text', { 'font-size': 11, fill: '#5c7285', 'font-family': 'system-ui,sans-serif', ...attrs }); t.textContent = value; return t; };
     [0, 50, 100].forEach(v => { chart.append(svg('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: '#e6edf2' })); chart.append(text({ x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end' }, v)); });
-    chart.append(svg('line', { x1: m.l, x2: W - m.r, y1: y(TARGET), y2: y(TARGET), stroke: '#7c8e9c', 'stroke-dasharray': '4 4' }));
-    const step = Math.max(1, Math.ceil(days.length / 7));
-    days.forEach((d, i) => { if (i % step === 0 || i === days.length - 1) chart.append(text({ x: x(i), y: H - 8, 'text-anchor': 'middle' }, dateLabel(d))); });
+    chart.append(svg('line', { x1: m.l, x2: W - m.r, y1: y(TARGET), y2: y(TARGET), stroke: '#7c8e9c', 'stroke-dasharray': '4 4' }), text({ x: m.l - 6, y: y(TARGET) + 4, 'text-anchor': 'end', 'font-weight': 700 }, TARGET));
+    const step = Math.max(1, Math.ceil(days.length / Math.max(2, Math.floor(W / 56))));
+    days.forEach((d, i) => { if (days.length - 1 - i >= step && i % step === 0 || i === days.length - 1) chart.append(text({ x: x(i), y: H - 8, 'text-anchor': 'middle' }, dateLabel(d))); });
+    const taken = [];
     for (const s of series) {
       const pts = s.points.map(p => [x(days.indexOf(p.d)), y(p.v)]);
-      if (pts.length > 1) chart.append(svg('polyline', { points: pts.map(p => p.join(',')).join(' '), fill: 'none', stroke: s.part.color, 'stroke-width': 2.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
-      pts.forEach(([cx, cy], i) => { const c = svg('circle', { cx, cy, r: 4.5, fill: s.part.color, stroke: '#fff', 'stroke-width': 2 }); const tip = svg('title'); tip.textContent = `${s.part.name} ${dateLabel(s.points[i].d)}: ${s.points[i].v}%`; c.append(tip); chart.append(c); });
+      if (pts.length > 1) chart.append(svg('polyline', { points: pts.map(p => p.join(',')).join(' '), fill: 'none', stroke: s.color, 'stroke-width': 2.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+      pts.forEach(([cx, cy], i) => { const c = svg('circle', { cx, cy, r: 4.5, fill: s.color, stroke: '#fff', 'stroke-width': 2 }); const tip = svg('title'); tip.textContent = `${s.name} ${dateLabel(s.points[i].d)}: ${s.points[i].v}%`; c.append(tip); chart.append(c); });
+      if (!s.mark) continue;
+      // The sound's own letter at the end of its line; letters that would touch move down.
+      let [lx, ly] = pts.at(-1); while (taken.some(([tx, ty]) => Math.abs(tx - lx) < 24 && Math.abs(ty - ly) < 14)) ly += 14; taken.push([lx, ly]);
+      const mark = text({ x: lx + 9, y: ly + 5, 'font-size': 14, 'font-weight': 700, fill: '#22445a' }, s.mark); mark.setAttribute('direction', 'ltr'); chart.append(mark);
     }
-    $('chart').replaceChildren(chart);
+    box.replaceChildren(chart);
+  }
+
+  /* Each goal of the plan as its own line over the days (assets/plan-sync.js keeps the numbers): the six practised last. */
+  const LINE = ['#0e7490', '#a14a0a', '#6d4fc2', '#15803d', '#b0174f', '#2563eb'];
+  function drawGoals(child) {
+    const short = id => window.InterventionGoals?.short(id), numbers = T.numbersOf(child);
+    const rows = Object.entries(numbers).filter(([id, n]) => n.history?.length && short(id)).sort(([, p], [, q]) => String(q.last).localeCompare(String(p.last)));
+    $('goals-card').hidden = !rows.length; if (!rows.length) return;
+    const nameOf = id => { const goal = short(id); return goal.letter ? `${T.display ? T.display(goal.letter) : goal.letter} · ${goal.where}` : goal.long.title; };
+    lineChart($('goals-chart'), $('goals-legend'), rows.slice(0, LINE.length).map(([id, n], i) => ({ name: nameOf(id), mark: short(id).letter ? (T.display ? T.display(short(id).letter) : short(id).letter) : '', color: LINE[i], points: n.history.map(h => ({ d: h.date, v: h.percent })) })), 'الأهداف عبر الأيام');
+    $('goals-list').replaceChildren(...rows.map(([id, n]) => { const li = el('li', n.achieved ? 'done' : ''), value = el('b', '', `${n.percent}%`); value.dir = 'ltr'; li.append(el('span', '', short(id).text), value, el('small', '', n.achieved ? `تحقّق ${fullDate(R.day(n.achieved))}` : `${n.sessions} ${n.sessions === 1 ? 'جلسة' : 'جلسات'}`)); return li; }));
+    const table = $('goals-table'); table.innerHTML = '';
+    rows.forEach(([id, n]) => n.history.forEach(h => { const tr = el('tr'); [nameOf(id), fullDate(h.date), `${h.percent}%`].forEach(v => tr.append(el('td', '', v))); table.append(tr); }));
+  }
+
+  /* Practice at home (the family's device, kept apart from the graded sessions): right and «again» for each sound. */
+  function drawHome(child) {
+    const by = new Map(); let last = '', count = 0;
+    for (const part of ['syllables', 'words', 'phrases', 'sentences', 'stories']) for (const entry of T.recordIn(part, child.id)?.progress?.home || []) {
+      const letter = R.ORDER.find(l => String(T.PARTS[part].id(l)) === String(entry.sound)); if (!letter) continue;
+      const row = by.get(letter) || { right: 0, again: 0 }; row.right += entry.right || 0; row.again += entry.again || 0; by.set(letter, row); count++; if (entry.date > last) last = entry.date;
+    }
+    $('home-card').hidden = !count; if (!count) return;
+    $('home-note').textContent = `${count} ${count === 1 ? 'تدريب' : 'تدريبات'} · آخرها ${fullDate(R.day(last))}`;
+    const max = Math.max(...[...by.values()].map(r => r.right + r.again), 1);
+    $('home-bars').replaceChildren(...[...by].sort(([, p], [, q]) => q.right + q.again - p.right - p.again).map(([letter, r]) => {
+      const row = el('div', 'hbar'), track = el('span', 't'), right = el('i', 'ok'), again = el('i', 'again'), shown = T.display ? T.display(letter) : letter;
+      right.style.width = `${r.right / max * 100}%`; again.style.width = `${r.again / max * 100}%`; right.hidden = !r.right; again.hidden = !r.again; track.append(right, again);
+      row.setAttribute('role', 'img'); row.setAttribute('aria-label', `${shown}: ${r.right} صح، ${r.again} مرة ثانية`);
+      row.append(el('b', '', shown), track, el('span', 'n', `${r.right} / ${r.right + r.again}`)); return row;
+    }));
   }
 
   function drawSessions(parts) {
@@ -140,7 +183,7 @@
     if (test) test.assessments.forEach(a => { const all = Object.values(a.items).flatMap(Object.values); rows.push({ date: a.date, part: test.name, what: `${Object.keys(a.items).length} صوتًا`, zone: '', percent: Math.round(R.mean(all) * 100) }); });
     rows.sort((a, b) => String(b.date).localeCompare(String(a.date)));
     $('sessions').innerHTML = '';
-    rows.forEach(r => { const tr = el('tr'); [dateLabel(r.date.length > 10 ? R.day(r.date) : r.date), r.part, r.what, r.zone, `${r.percent}%`].forEach(v => tr.append(el('td', '', v))); $('sessions').append(tr); });
+    rows.forEach(r => { const tr = el('tr'); [fullDate(r.date.length > 10 ? R.day(r.date) : r.date), r.part, r.what, r.zone, `${r.percent}%`].forEach(v => tr.append(el('td', '', v))); $('sessions').append(tr); });
     // 2026-12-01: day-by-day chart of session percentages and the day log (assets/report-extras.js, shared with the suite).
     if (window.ReportExtras) { document.querySelector('.rx-wrap')?.remove(); const box = el('div', 'rx-wrap');
       const days = rows.filter(r => r.date).map(r => ({ date: r.date, source: r.part, kind: 'assessment', records: [{ key: r.what, domain: 'percent', correct: r.percent, total: 100 }] }));

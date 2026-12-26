@@ -146,7 +146,7 @@ function showLetters(list) {
     tile.type = 'button'; tile.className = 'letter-tile'; tile.setAttribute('aria-label', sound.name);
     art.src = Pictures.soundURI(sound.art); art.alt = ''; letter.textContent = sound.letter;
     tile.append(letter, art);
-    tile.onclick = () => { $('letters').hidden = true; startRun(Plan.planForSound(active(), sound)); };
+    tile.onclick = () => { $('letters').hidden = true; openSound(sound); };
     return tile;
   }));
   $('home').hidden = true; $('letters').hidden = false;
@@ -159,7 +159,7 @@ const run = () => currentRun();
 const story = () => soundById(run().sound);
 const pictureOf = page => Pictures.uri(page.picture, active().character);
 const shuffle = list => { const out = [...list]; for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; } return out; };
-const DIGITS = ['١', '٢', '٣', '٤', '٥'];
+const DIGITS = ['1', '2', '3', '4', '5'];
 
 /* A play is one story: the five pages heard and said, then the pictures put in order, then the story told alone. */
 function startRun(plan) {
@@ -170,10 +170,21 @@ function startRun(plan) {
   save();
   enterGame();
 }
+/* A tapped sound: its unfinished round goes on, otherwise a new one starts. */
+function openSound(sound) {
+  const open = active().progress.run;
+  if (open && !open.finished && String(open.sound) === String(sound.id)) void enterGame(); else startRun(Plan.planForSound(active(), sound));
+}
 function play() {
   Sound.unlock();
   const child = active();
   if (!child) { afterPick = play; drawAccounts(); $('accounts').showModal(); return; }
+  if (window.ArticulationTherapy?.family?.()) { // at home: the plan's sounds, or every sound for a child without one
+    const ids = window.ArticulationTherapy.homeSounds(PART.id, child.id); if (ids && !ids.length) { location.replace('../index.html'); return; }
+    const list = ids?.length ? sounds.filter(sound => ids.includes(String(sound.id))) : sounds;
+    if (list.length > 1) showLetters(list); else openSound(list[0]);
+    return;
+  }
   if (child.progress.run && !child.progress.run.finished) { enterGame(); return; }
   const plan = Plan.planFor(child);
   if (plan.choose) showLetters(plan.choose); else startRun(plan);

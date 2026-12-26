@@ -1,0 +1,14 @@
+/* «رسالة الأهل» (assets/home-message.js), on the home page. */
+.hm-open{width:100%;min-height:56px;padding:8px 18px;border:0;border-radius:20px;background:#15803d;color:#fff;font:inherit;font-size:18px;font-weight:700;touch-action:manipulation}
+.hm-open[hidden]{display:none}
+#home-message{width:min(560px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:16px 18px 18px;border:1px solid #dceaf4;border-radius:24px;background:#fff;color:#22445a;overflow:auto}
+#home-message[open]{display:flex;flex-direction:column;gap:12px}#home-message::backdrop{background:#22445a66}
+.hm-head{display:flex;align-items:center;justify-content:space-between}.hm-head h2{margin:0;font-size:21px}
+.hm-head button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:14px;background:transparent}.hm-head svg{width:25px;height:25px}
+#home-message textarea,.hm-read{box-sizing:border-box;width:100%;padding:14px;border:1px solid #dceaf4;border-radius:18px;background:#fbfdfe;color:inherit;font:inherit;font-size:16.5px;line-height:1.75}
+#home-message textarea{flex:1 1 auto;min-height:min(420px,52dvh);resize:none}#home-message textarea:focus-visible{outline:3px solid #7cc0e6;outline-offset:1px}
+.hm-read{white-space:pre-line}
+.hm-actions{display:flex;gap:8px}.hm-actions button{flex:1;min-height:52px;padding:6px 10px;border:1px solid #dceaf4;border-radius:999px;background:#fff;font:inherit;font-weight:700;touch-action:manipulation}.hm-actions .hm-main{border-color:transparent;background:#15803d;color:#fff}
+.hm-note{margin:0;color:#5c7285;font-size:14px;text-align:center}
+@media (max-height:500px){#home-message textarea{min-height:120px}}
+@media (orientation:landscape) and (max-height:520px){.hm-open{width:min(100%,960px);min-height:48px}}
