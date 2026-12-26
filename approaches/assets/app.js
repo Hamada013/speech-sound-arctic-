@@ -245,6 +245,7 @@
   }
   function record(turn, value) { if (testMode) session.scores[turn.key] = value; }
   async function next() {
+    if (!session) return; // the child left while the picture was still answering
     session.index++;
     if (session.index >= session.turns.length) return finish();
     await showTurn();
