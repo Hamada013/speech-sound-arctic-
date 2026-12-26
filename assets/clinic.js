@@ -20,7 +20,7 @@
   const clone = value => value == null ? value : JSON.parse(JSON.stringify(value));
   const read = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
   // Parents' mode: the clinic start screen (assets/speech-entry.js) opened this device with a child's name and number.
-  const isParents = () => read('speech-entry-v1')?.mode === 'parent';
+  const isParents = () => !!root.SuiteChild?.family;
   const svg = path => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
 
   // ---- The child, for the plan window, the start screen, the clinic sync and the accounts list ----
@@ -141,6 +141,13 @@
 
   /* The game character (boy or girl) walks in الكلمات and appears in the phrase and story pictures. The accounts window
      has no such choice, so the first part with the games' art asks once, with the game's own portraits. */
+  // The clinic board's boy or girl (assets/suite-child.js) decides by itself, before the page draws; asked only without it.
+  function fromBoard() {
+    const child = C.active(), kind = { male: 'boy', female: 'girl' }[root.SuiteChild?.of(child?.name).gender];
+    if (!child || !kind || child.character === kind) return false;
+    C.update(child.id, { character: kind }); return true;
+  }
+  fromBoard(); root.addEventListener('suite-child', fromBoard);
   function pickCharacter() {
     const Art = root.ArticulationArt, child = C.active();
     if (!Art?.portrait || !child || child.character || doc.querySelector('dialog[open]') || doc.getElementById('artic-character')) return;

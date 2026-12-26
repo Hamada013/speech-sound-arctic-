@@ -3,6 +3,7 @@
 <head>
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <script src="../assets/suite-child.js"></script>
  <meta name="theme-color" content="#22445a">
  <meta name="description" content="تدريب المقاطع العربية واختبارات الاستماع والإنتاج مع حمادة.">
  <title>مطابقة المقاطع — مع حمادة</title>
@@ -19,7 +20,7 @@
   <a class="brand" href="syllable.html" aria-label="المقاطع — الرئيسية"><img src="../assets/logo.webp" width="44" height="44" alt=""><span>المقاطع <small>مع حمادة</small></span></a>
   <nav aria-label="التنقل">
    <button id="rewards-button" class="icon" data-icon="star" aria-label="نجوم التشجيع" title="نجوم التشجيع" hidden></button>
-   <button id="history-button" class="icon" data-icon="chart" aria-label="نتائج الاختبارات" title="نتائج الاختبارات"></button>
+   <button id="history-button" class="icon" data-family-hide data-icon="chart" aria-label="نتائج الاختبارات" title="نتائج الاختبارات"></button>
    <button id="home-button" class="icon" data-icon="home" aria-label="الرئيسية" title="الرئيسية"></button>
   </nav>
  </header>
@@ -30,8 +31,8 @@
    <div class="activity-grid">
     <button class="activity-card" data-open="practice"><span data-icon="play" aria-hidden="true"></span><strong>تدريب</strong></button>
     <a class="activity-card" href="matching.html"><span data-icon="match" aria-hidden="true"></span><strong>مطابقة</strong></a>
-    <button class="activity-card" data-open="listening"><span data-icon="ear" aria-hidden="true"></span><strong>اختبار الاستماع</strong></button>
-    <button class="activity-card" data-open="production"><span data-icon="speak" aria-hidden="true"></span><strong>اختبار الإنتاج</strong></button>
+    <button class="activity-card" data-family-hide data-open="listening"><span data-icon="ear" aria-hidden="true"></span><strong>اختبار الاستماع</strong></button>
+    <button class="activity-card" data-family-hide data-open="production"><span data-icon="speak" aria-hidden="true"></span><strong>اختبار الإنتاج</strong></button>
    </div>
    <button id="resume-button" class="resume-card" hidden><span data-icon="resume" aria-hidden="true"></span><span id="resume-label">متابعة الاختبار المحفوظ</span></button>
   </section>
