@@ -11,7 +11,7 @@ const PATTERNS = ['حذف في آخر الكلمة','تغيير موضع الن�
 const RECOMMENDATIONS = ['تقييم شامل لأصوات الكلام','استكمال مراجعة السمع','فحص آلية النطق الفموية','عينة كلام متصل إضافية','فحص القابلية للاستثارة','مراجعة اللهجة واللغات','تعاون مع الأسرة / المدرسة','إعادة فحص ومتابعة'];
 const allProbes = SOUNDS.flatMap(sound => sound.probes.map(probe => ({...probe,sound})));
 const localToday = () => {const d=new Date();return {day:String(d.getDate()),month:String(d.getMonth()+1),year:String(d.getFullYear())};};
-const freshState = () => ({meta:{assessment:localToday(),examiner:'Ahmad Ghanem',dialect:'',languages:''},trials:{},patterns:[],recommendations:[]});
+const freshState = () => ({meta:{assessment:localToday(),examiner:'SLP. Ahmad Ghanem',dialect:'',languages:''},trials:{},patterns:[],recommendations:[]});
 let state = freshState(), selectedSound = 0, selectedProbe = 0, saving = false, soundPicker = null;
 const notePanels = new Set();
 try {

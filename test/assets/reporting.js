@@ -1,5 +1,5 @@
 'use strict';
-const SIGNATURE='SPEECH AND LANGUAGE PATHOLOGY\nAhmad Ghanem\nLatakia - Syria\nslp.ahmadghanem@gmail.com';
+const SIGNATURE='SPEECH AND LANGUAGE PATHOLOGY\nSLP. Ahmad Ghanem\nLatakia - Syria\nslp.ahmadghanem@gmail.com';
 const FIELD_LABELS={
  childName:['اسم الطفل','Child’s name'],recordId:['رقم الملف','Record number'],examiner:['الفاحص','Clinician'],informant:['مصدر المعلومات / مرافق الطفل','Informant / accompanying caregiver'],dialect:['اللهجة المرجعية','Reference dialect'],languages:['لغات الطفل ولهجاته','Languages / dialects'],procedure:['طريقة الإجراء','Administration'],hearing:['حالة السمع','Hearing status'],oral:['مراجعة آلية النطق','Oral mechanism review'],consent:['موافقة ولي الأمر','Caregiver consent'],concerns:['سبب الإحالة / الشكوى / تاريخ السمع','Referral concerns / hearing history'],intelligibility:['وضوح الكلام المتصل','Connected-speech intelligibility'],participation:['المشاركة وصلاحية العينة','Participation / sample validity'],connected:['وصف عينة الكلام المتصل','Connected-speech sample'],analysis:['التحليل والأمثلة والقيود','Clinical interpretation / examples / limitations'],conclusion:['قرار الفاحص','Clinician’s conclusion'],plan:['الخطة الفردية / المتابعة','Individual plan / follow-up']
 };
