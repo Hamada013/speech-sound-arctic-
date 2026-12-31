@@ -69,7 +69,7 @@
  }
 
  // ---- Sending ----
- const note = text => { const m = $('message'); if (m && text) m.textContent = text; };
+ const note = text => { const m = $('message'); if (m) { m.textContent = text; m.hidden = !text; } };
  function keep(d) { const list = get(UNLINKED, []).filter(x => x.id !== d.assessmentId); list.push({ id: d.assessmentId, kept: new Date().toISOString(), details: d }); put(UNLINKED, list); }
  const drop = id => put(UNLINKED, get(UNLINKED, []).filter(x => x.id !== id));
  function remember(childId, cloudId) {
