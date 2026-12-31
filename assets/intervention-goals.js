@@ -1,4 +1,4 @@
-/* Goal bank for the therapist's intervention plan in «تدريب النطق» (the shared plan window, assets/intervention.js).
+/* Goal bank for the therapist's intervention plan in «نطقي» (the shared plan window, assets/intervention.js).
    One plan for the whole app: the goals are the plan engine's own targets (assets/therapy.js).
    - One long-term goal per sound: the child says it right in speech. Its short-term goals are the levels the engine
      climbs: syllables, words, phrases, sentences, stories (no syllables for ء, و, ي).
@@ -13,7 +13,7 @@
 ((root) => {
   'use strict';
   const T = () => root.ArticulationTherapy;
-  const APP = { id: 'articulation', name: 'تدريب النطق', therapistKey: 'articulation-therapist', unlocksLevels: true, progress: () => root.ArticulationProgress };
+  const APP = { id: 'articulation', name: 'نطقي', therapistKey: 'articulation-therapist', unlocksLevels: true, progress: () => root.ArticulationProgress };
   const SOURCES = {
     'asha-ssd': {
       label: 'ASHA Practice Portal: Speech Sound Disorders: Articulation and Phonology',

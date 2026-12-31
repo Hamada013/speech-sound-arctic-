@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script src="assets/suite-child.js"></script>
 <meta name="theme-color" content="#ffffff"><meta name="description" content="تطبيقات النطق بالعربية للأطفال: المقاطع والكلمات، ثم العبارات والجمل والقصص.">
-<title>تدريب النطق</title>
+<title>نطقي</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/accounts.css"><link rel="stylesheet" href="assets/parent-gate.css">
 <script src="assets/children.js" defer></script><script src="assets/parent-gate.js" defer></script><script src="assets/accounts.js" data-app="articulation" defer></script><script src="assets/therapy.js" defer></script><script src="assets/plan-sync.js" defer></script><script src="assets/results.js" defer></script><script src="assets/clinic.js" defer></script><script src="assets/intervention-goals.js" defer></script><script src="assets/intervention.js" defer></script><script src="assets/speech-sync.js" data-app="articulation" defer></script><script src="assets/speech-entry.js" data-app="articulation" defer></script><script src="assets/nav.js" defer></script>
@@ -99,7 +99,7 @@ nav .app.locked{opacity:.5;box-shadow:none}.lock-badge{position:absolute;top:10p
  <button id="account" class="account" type="button" aria-haspopup="dialog"><span id="account-none" class="no-face" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span id="account-face" hidden></span><span id="account-name">الحسابات</span></button>
 </header>
 <main>
- <section class="hero"><span id="hero-face" class="hero-face"><img src="assets/logo.webp" alt=""></span><div><p id="hero-hello">مع حمادة</p><h1>تدريب النطق</h1></div></section>
+ <section class="hero"><span id="hero-face" class="hero-face"><img src="assets/logo.webp" alt=""></span><div><p id="hero-hello">مع حمادة</p><h1>نطقي</h1></div></section>
  <section id="today" class="today" hidden aria-labelledby="today-title">
   <div class="today-head"><h2 id="today-title">تدريب اليوم</h2><span id="today-time" class="today-time"></span><span class="grow"></span>
    <a id="today-plan" class="icon" href="plan/index.html" aria-label="الخطة العلاجية" title="الخطة العلاجية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h4v-4h4v-4h4V8h4"/><path d="M19 8V3l3 1.5L19 6"/></svg></a></div>
@@ -147,7 +147,7 @@ nav .app.locked{opacity:.5;box-shadow:none}.lock-badge{position:absolute;top:10p
 (() => {
   try { if (sessionStorage.getItem('articulation-launched')) return; sessionStorage.setItem('articulation-launched', '1'); } catch { return; }
   const veil = document.createElement('div'); veil.className = 'artic-launch'; veil.setAttribute('aria-hidden', 'true');
-  veil.innerHTML = '<div><img src="assets/logo.webp" alt=""><b>تدريب النطق</b></div>';
+  veil.innerHTML = '<div><img src="assets/logo.webp" alt=""><b>نطقي</b></div>';
   document.documentElement.append(veil);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   setTimeout(() => { veil.classList.add('out'); setTimeout(() => veil.remove(), 300); }, reduced ? 400 : 1850);

@@ -53,7 +53,7 @@ for (const [folder, title, cols, note] of [['phrases', 'العبارات', 2, '�
 const count = p => p.groups.reduce((n, g) => n + g.items.length, 0), done = p => p.groups.reduce((n, g) => n + g.items.filter(i => i.done).length, 0);
 const total = parts.reduce((n, p) => n + count(p), 0), today = new Date().toISOString().slice(0, 10);
 const bar = p => { const c = count(p), d = done(p), w = c ? d / c * 100 : 0; return `<div class="row"><b>${p.title}</b><span class="track"><i style="width:${w}%"></i></span><span class="num">${d} / ${c}</span><span class="fmt">${p.format}</span></div>`; };
-const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تسجيلات تدريب النطق</title><style>
+const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تسجيلات نطقي</title><style>
 @page{size:A4;margin:14mm 12mm 16mm}
 *{box-sizing:border-box}body{margin:0;font-family:"Geeza Pro","Noto Naskh Arabic","Arial",sans-serif;color:#22445a;font-size:12.5px}
 h1{font-size:30px;margin:0 0 4px}h2{font-size:24px;margin:0 0 4px;padding:8px 14px;border-radius:12px;background:#edf6f0;color:#2c7a53;break-after:avoid}
@@ -71,7 +71,7 @@ section.part{break-before:page}.info{margin:6px 0 4px;line-height:1.7}.info code
 .text{font-size:17px;font-weight:700;line-height:1.5}.tag{margin-inline-start:auto;font-size:10px;color:#8aa0b0;white-space:nowrap}
 .c1 .text{font-size:18px}
 </style></head><body>
-<div class="cover"><h1>تسجيلات تدريب النطق</h1><p class="muted">كل ملف صوتي في التطبيق: اسم الملف وما يُقال فيه. ${total} تسجيلًا · ${today}</p>
+<div class="cover"><h1>تسجيلات نطقي</h1><p class="muted">كل ملف صوتي في التطبيق: اسم الملف وما يُقال فيه. ${total} تسجيلًا · ${today}</p>
 ${parts.map(bar).join('')}
 <div class="how"><b>طريقة التسجيل</b><br>• سجّل كل سطر في ملف وحده، واسمه هو الرقم المكتوب بجانبه (مثل <span dir="ltr">12.m4a</span>)، وضعه في المجلد المكتوب أعلى قسمه.<br>• المقاطع بصيغة <span dir="ltr">wav</span>، وكل ما سواها <span dir="ltr">m4a</span>.<br>• المربّع الأخضر: الملف موجود الآن. الفارغ: لم يُسجَّل بعد.<br>• بعد استبدال الملفات شغّل <span dir="ltr">node scripts/build-offline.cjs</span> ليحفظها التطبيق دون إنترنت.</div></div>
 ${parts.map(p => `<section class="part"><h2>${p.title} <span class="muted" style="font-size:14px">· ${count(p)} تسجيلًا</span></h2>

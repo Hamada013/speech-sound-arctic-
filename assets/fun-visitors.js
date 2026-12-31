@@ -1,5 +1,5 @@
 /* Visitors and parties from the language battery (ac-ec, 2026-12-21). Shared, identical copy in كلمة, جملة and
- * تدريب النطق, with assets/fun-things.js/.css, assets/fun-transitions.js/.css and images/fun/ copied unchanged from ac-ec.
+ * نطقي, with assets/fun-things.js/.css, assets/fun-transitions.js/.css and images/fun/ copied unchanged from ac-ec.
  * - Now and then (every 60–90 s) one familiar thing with its sound crosses a calm screen: the script tag's data-calm
  *   lists the screens (CSS selectors) where it may; never over a dialog, while media plays or with reduced motion.
  * - A short random party plays when the child moves on to the next game of a route or today's next activity:
